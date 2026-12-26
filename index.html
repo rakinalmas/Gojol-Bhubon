@@ -1,0 +1,3492 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#064d38">
+<title>গজল ভুবন | Gojol BhuBon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#087653;
+  --deep:#064d38;
+  --mint:#eaf7f0;
+  --gold:#d9ad52;
+  --ink:#17352a;
+  --muted:#718078;
+  --paper:#f5faf7;
+  --card:#ffffff;
+  --border:#e3eee7;
+  --danger:#c93d4e;
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+  --nav-h:68px;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:#e9f1ec;
+  color:var(--ink);
+  font-family:"Noto Sans Bengali",system-ui,-apple-system,sans-serif;
+  overscroll-behavior-y:contain;
+  -webkit-font-smoothing:antialiased;
+}
+
+body{
+  background:var(--paper);
+}
+
+button,input,textarea{
+  font-family:inherit;
+  touch-action:manipulation;
+}
+
+button{
+  cursor:pointer;
+  user-select:none;
+  transition:transform .14s ease, background-color .18s ease, opacity .18s ease, box-shadow .18s ease;
+}
+
+button:active{
+  transform:scale(0.96);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes slideUp{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(0.88) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes tabEnter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes checkPop{
+  0%{transform:scale(0.4);opacity:0}
+  70%{transform:scale(1.18);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* App Shell */
+.app-shell{
+  width:100%;
+  max-width:600px;
+  min-height:100dvh;
+  margin:0 auto;
+  background:var(--paper);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 0 40px rgba(6,77,56,.08);
+}
+
+/* Sticky Rounded Header */
+header{
+  background:linear-gradient(140deg,var(--deep),#0b8a61);
+  color:#fff;
+  padding:calc(16px + var(--safe-top)) 16px 20px;
+  border-radius:0 0 24px 24px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 4px 18px rgba(6,77,56,.18);
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+  flex:none;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  background:rgba(255,255,255,.14);
+}
+
+h1{
+  font-size:21px;
+  line-height:1.2;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+
+.subtitle{
+  font-size:12px;
+  color:#d8eee4;
+  margin-top:2px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.admin-pill{
+  display:none;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:10px;
+  font-weight:800;
+  padding:1px 7px;
+  border-radius:999px;
+}
+body.is-admin .admin-pill{
+  display:inline-block;
+}
+
+/* 3-dot Menu Button */
+.menu-btn{
+  margin-left:auto;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:0;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex:none;
+}
+.menu-btn:active{
+  background:rgba(255,255,255,.22);
+}
+.menu-badge{
+  position:absolute;
+  top:2px;
+  right:2px;
+  min-width:18px;
+  height:18px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--danger);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--deep);
+  line-height:1;
+}
+body.is-admin .menu-badge.show{
+  display:flex;
+}
+
+/* Search Bar */
+.search-wrap{
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border-radius:16px;
+  padding:0 6px 0 14px;
+  height:48px;
+  box-shadow:0 6px 18px rgba(0,45,30,.18);
+  gap:6px;
+}
+
+.search-icon{
+  width:20px;
+  height:20px;
+  color:var(--muted);
+  flex:none;
+}
+
+.search-wrap input{
+  border:0;
+  outline:0;
+  flex:1;
+  min-width:0;
+  height:100%;
+  font-size:16px;
+  color:var(--ink);
+  background:transparent;
+}
+
+.search-wrap input::placeholder{
+  color:#8da096;
+}
+
+.clear-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:none;
+  place-items:center;
+  font-size:20px;
+  flex:none;
+}
+
+.clear-btn.show{
+  display:grid;
+}
+
+.clear-btn:active{
+  background:var(--mint);
+}
+
+/* Main Content */
+main{
+  flex:1;
+  padding:16px 14px calc(var(--nav-h) + var(--safe-bottom) + 96px);
+}
+
+.tab-animate{
+  animation:tabEnter .28s cubic-bezier(.2,.85,.32,1);
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:2px 2px 12px;
+}
+
+.section-head h2{
+  font-size:17px;
+  font-weight:700;
+  margin:0;
+  color:var(--ink);
+}
+
+.section-head-right{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.count{
+  font-size:12px;
+  font-weight:600;
+  color:var(--green);
+  background:var(--mint);
+  padding:4px 10px;
+  border-radius:999px;
+}
+
+.cancel-select-pill{
+  border:1px solid #f0c4ca;
+  background:#fdecef;
+  color:var(--danger);
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  display:none;
+  align-items:center;
+  gap:4px;
+}
+
+.cancel-select-pill.show{
+  display:inline-flex;
+  animation:popIn .2s ease;
+}
+
+.hold-hint{
+  font-size:12px;
+  color:var(--muted);
+  margin:-4px 2px 12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* Single-Column Song List */
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+
+.item{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:18px;
+  padding:12px 10px 12px 14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(20,60,37,.05);
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  transition:transform .14s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.item:active{
+  transform:scale(0.98);
+  background:#f4fbf7;
+  border-color:#a5d2b9;
+}
+
+.item.selected{
+  border-color:var(--green);
+  background:var(--mint);
+  box-shadow:0 4px 14px rgba(8,118,83,.14);
+}
+
+.select-circle{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:2px solid #b5c9bd;
+  background:#fff;
+  color:#fff;
+  display:none;
+  place-items:center;
+  font-size:13px;
+  font-weight:800;
+  flex:none;
+  transition:background-color .16s ease, border-color .16s ease;
+}
+
+.list.select-mode .select-circle{
+  display:grid;
+  animation:popIn .18s ease;
+}
+
+.item.selected .select-circle{
+  background:var(--green);
+  border-color:var(--green);
+  animation:checkPop .22s cubic-bezier(.2,.9,.3,1.2);
+}
+
+.cover{
+  width:48px;
+  height:48px;
+  flex:none;
+  border-radius:14px;
+  background:var(--mint);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  border:1px solid #d7ede0;
+}
+
+.item.selected .cover{
+  background:#fff;
+  border-color:#b9e1ca;
+}
+
+.item-info{
+  min-width:0;
+  flex:1;
+}
+
+.item h3{
+  font-size:16px;
+  font-weight:700;
+  margin:0 0 3px;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.snippet{
+  font-size:13px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-bottom:3px;
+}
+
+.meta-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.badge{
+  font-size:11px;
+  font-weight:600;
+  color:var(--green);
+  background:var(--mint);
+  padding:2px 8px;
+  border-radius:999px;
+}
+
+.badge.gold{
+  color:#7a5b14;
+  background:#fbf2dc;
+}
+
+.badge.edited{
+  color:#14567a;
+  background:#e6f3fa;
+}
+
+.item-actions{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  flex:none;
+}
+
+.icon-btn{
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  display:grid;
+  place-items:center;
+  color:#92a39a;
+  font-size:22px;
+  flex:none;
+}
+
+.icon-btn:active{
+  background:var(--mint);
+}
+
+.icon-btn.saved{
+  color:#d34d64;
+}
+
+.empty{
+  padding:36px 20px;
+  text-align:center;
+  color:var(--muted);
+  background:#fff;
+  border:1.5px dashed #cbe0d3;
+  border-radius:20px;
+  line-height:1.7;
+  font-size:15px;
+}
+
+.empty-icon{
+  font-size:38px;
+  margin-bottom:8px;
+  opacity:.85;
+}
+
+/* Floating Multi-Select Action Bar (ABOVE bottom nav) */
+.multi-bar{
+  position:fixed;
+  left:50%;
+  bottom:calc(var(--nav-h) + var(--safe-bottom) + 10px);
+  width:calc(100% - 24px);
+  max-width:576px;
+  background:var(--deep);
+  color:#fff;
+  border-radius:20px;
+  padding:8px;
+  display:grid;
+  grid-template-columns:1fr 1.25fr 0.95fr;
+  gap:6px;
+  z-index:22;
+  box-shadow:0 12px 30px rgba(6,45,30,.32);
+  transform:translate(-50%, 160%);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .28s cubic-bezier(.2,.85,.32,1), opacity .22s ease;
+}
+body.is-admin .multi-bar{
+  grid-template-columns:1fr 1.2fr 0.9fr 0.9fr;
+}
+
+.multi-bar.show{
+  transform:translate(-50%, 0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.multi-btn{
+  border:0;
+  border-radius:14px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  min-height:48px;
+  padding:6px 8px;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  text-align:center;
+  line-height:1.15;
+}
+
+.multi-btn.admin-only-multi{
+  display:none;
+}
+body.is-admin .multi-btn.admin-only-multi{
+  display:flex;
+}
+
+.multi-btn.primary{
+  background:var(--gold);
+  color:var(--ink);
+}
+
+.multi-btn.danger-multi{
+  background:var(--danger);
+  color:#fff;
+}
+
+.multi-btn.report{
+  background:rgba(201,61,78,.92);
+  color:#fff;
+}
+
+.multi-btn svg{
+  width:18px;
+  height:18px;
+}
+
+/* Add Gojol View (Admin Only) */
+.add-view{
+  display:none;
+}
+.add-view.show{
+  display:block;
+}
+
+.add-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:18px 16px;
+  box-shadow:0 4px 16px rgba(20,60,37,.05);
+}
+
+.add-card h2{
+  font-size:18px;
+  margin:0 0 6px;
+  color:var(--ink);
+}
+
+.add-card p{
+  font-size:13.5px;
+  color:var(--muted);
+  margin:0 0 16px;
+  line-height:1.55;
+}
+
+.field-label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  margin:12px 0 6px;
+}
+
+.add-card input,
+.add-card textarea{
+  width:100%;
+  border:1.5px solid #d4e4d9;
+  border-radius:14px;
+  padding:13px 14px;
+  font-size:16px;
+  color:var(--ink);
+  background:#fbfefd;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+.add-card input:focus,
+.add-card textarea:focus{
+  border-color:var(--green);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(8,118,83,.12);
+}
+
+.add-card textarea{
+  min-height:190px;
+  line-height:1.85;
+  resize:vertical;
+}
+
+.submit-bar{
+  margin-top:16px;
+}
+
+.primary-btn{
+  width:100%;
+  min-height:52px;
+  background:linear-gradient(135deg,var(--green),#0b8a61);
+  color:#fff;
+  border:0;
+  border-radius:15px;
+  font-size:16px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 6px 16px rgba(8,118,83,.25);
+}
+
+/* Library / Playlists View */
+.library-view{
+  display:none;
+}
+.library-view.show{
+  display:block;
+}
+
+.create-pl-btn{
+  width:100%;
+  min-height:52px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--green),#0b8a61);
+  color:#fff;
+  font-size:15.5px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:14px;
+  box-shadow:0 6px 16px rgba(8,118,83,.22);
+}
+
+.pl-card{
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:18px;
+  padding:13px 12px 13px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 2px 10px rgba(20,60,37,.05);
+  cursor:pointer;
+  transition:transform .14s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.pl-card:active{
+  transform:scale(0.98);
+  background:#f4fbf7;
+  border-color:#a5d2b9;
+}
+
+.pl-icon{
+  width:50px;
+  height:50px;
+  border-radius:15px;
+  background:#fbf2dc;
+  color:#7a5b14;
+  border:1px solid #f0d7a2;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+
+.pl-info{
+  min-width:0;
+  flex:1;
+}
+
+.pl-info h3{
+  margin:0 0 3px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.pl-sub{
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+.pl-actions{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+}
+
+.pl-small-btn{
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:12px;
+  background:#f3f8f5;
+  color:var(--deep);
+  display:grid;
+  place-items:center;
+}
+
+.pl-small-btn.danger{
+  background:#fdecef;
+  color:var(--danger);
+}
+
+.pl-detail-header{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:12px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 2px 10px rgba(20,60,37,.04);
+}
+
+.pl-back-btn{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:12px;
+  background:var(--mint);
+  color:var(--deep);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+
+.pl-detail-info{
+  min-width:0;
+  flex:1;
+}
+
+.pl-detail-info h2{
+  margin:0;
+  font-size:17px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.pl-detail-info span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Admin Panel Page (Dedicated View) */
+.admin-panel-view{
+  display:none;
+  flex-direction:column;
+  min-height:100dvh;
+  background:var(--paper);
+}
+.admin-panel-view.show{
+  display:flex;
+  animation:tabEnter .25s ease;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.stat-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px 14px;
+  box-shadow:0 2px 10px rgba(20,60,37,.04);
+}
+.stat-val{
+  font-size:28px;
+  font-weight:800;
+  color:var(--green);
+  line-height:1.1;
+}
+.stat-val.danger{color:var(--danger);}
+.stat-val.gold{color:#a47919;}
+.stat-lbl{
+  font-size:12.5px;
+  color:var(--muted);
+  margin-top:4px;
+  font-weight:600;
+}
+
+/* Bottom Navigation Bar (3 cols for reader, 4 cols for admin) */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:600px;
+  height:calc(var(--nav-h) + var(--safe-bottom));
+  padding:6px 6px var(--safe-bottom);
+  background:#ffffff;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  z-index:20;
+  box-shadow:0 -4px 20px rgba(6,77,56,.07);
+}
+body.is-admin .bottom-nav{
+  grid-template-columns:repeat(4,1fr);
+}
+.nav-item.admin-only{
+  display:none;
+}
+body.is-admin .nav-item.admin-only{
+  display:flex;
+}
+
+.nav-item{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-height:52px;
+  padding:4px 2px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.nav-pill{
+  width:56px;
+  height:30px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  transition:background-color .22s ease, transform .18s ease, color .22s ease;
+}
+
+.nav-pill svg{
+  width:22px;
+  height:22px;
+}
+
+.nav-item.active{
+  color:var(--deep);
+  font-weight:700;
+}
+
+.nav-item.active .nav-pill{
+  background:var(--mint);
+  color:var(--green);
+  transform:scale(1.04);
+}
+
+/* Bottom-Sheet Modals */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(5,28,20,.58);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:40;
+  backdrop-filter:blur(2px);
+}
+
+.modal.show{
+  display:flex;
+  animation:fadeIn .2s ease;
+}
+
+.sheet{
+  background:#fff;
+  width:100%;
+  max-width:600px;
+  max-height:90dvh;
+  border-radius:26px 26px 0 0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 -10px 40px rgba(0,0,0,.22);
+  animation:slideUp .28s cubic-bezier(.2,.85,.32,1);
+}
+
+.drag-handle{
+  width:42px;
+  height:5px;
+  border-radius:999px;
+  background:#cfdcd4;
+  margin:10px auto 4px;
+  flex:none;
+}
+
+.sheet-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  padding:8px 14px 12px 18px;
+  border-bottom:1px solid #eef4f0;
+  flex:none;
+}
+
+.sheet-title-wrap{
+  min-width:0;
+  flex:1;
+}
+
+.sheet h2{
+  margin:0;
+  font-size:20px;
+  line-height:1.3;
+  color:var(--ink);
+}
+
+.sheet-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+  display:block;
+}
+
+.sheet-controls{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+}
+
+.font-btn{
+  min-width:44px;
+  height:44px;
+  border:1px solid var(--border);
+  background:#f8fcfa;
+  color:var(--deep);
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.del-sheet-btn{
+  width:44px;
+  height:44px;
+  border:1px solid #f5cfd4;
+  background:#fdecef;
+  color:var(--danger);
+  border-radius:12px;
+  display:none;
+  place-items:center;
+  flex:none;
+}
+body.is-admin .del-sheet-btn{
+  display:grid;
+}
+
+.close-btn{
+  width:44px;
+  height:44px;
+  border:0;
+  background:var(--mint);
+  border-radius:50%;
+  font-size:22px;
+  color:var(--deep);
+  display:grid;
+  place-items:center;
+}
+
+.sheet-body{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:18px 20px 26px;
+  flex:1;
+}
+
+.lyrics{
+  white-space:pre-wrap;
+  line-height:2.1;
+  font-size:18px;
+  color:#1f4332;
+  transition:font-size .15s ease;
+}
+
+.lyrics.align-center{
+  text-align:center;
+}
+
+/* Inline Lyrics Editor */
+.edit-form{
+  display:none;
+}
+.edit-form.show{
+  display:block;
+  animation:tabEnter .22s ease;
+}
+
+.edit-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.align-toggle{
+  display:inline-flex;
+  background:#f1f7f3;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:3px;
+  gap:2px;
+}
+
+.align-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  min-height:36px;
+  padding:0 11px;
+  border-radius:9px;
+  font-size:12.5px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.align-btn.active{
+  background:#fff;
+  color:var(--green);
+  box-shadow:0 1px 4px rgba(6,77,56,.12);
+}
+
+.reset-orig-btn{
+  border:1px solid #f0d7a2;
+  background:#fbf2dc;
+  color:#7a5b14;
+  min-height:38px;
+  padding:0 11px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  display:none;
+  align-items:center;
+  gap:5px;
+}
+
+.reset-orig-btn.show{
+  display:inline-flex;
+}
+
+.edit-label{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  margin:0 0 5px;
+}
+
+.edit-input,
+.edit-textarea{
+  width:100%;
+  border:1.5px solid #d4e4d9;
+  border-radius:14px;
+  padding:12px 13px;
+  font-size:16px;
+  color:var(--ink);
+  background:#fbfefd;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+.edit-input:focus,
+.edit-textarea:focus{
+  border-color:var(--green);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(8,118,83,.12);
+}
+
+.edit-input{
+  margin-bottom:12px;
+  font-weight:700;
+}
+
+.edit-textarea{
+  min-height:280px;
+  line-height:1.95;
+  resize:vertical;
+  white-space:pre-wrap;
+  tab-size:2;
+}
+
+.edit-textarea.align-center{
+  text-align:center;
+}
+
+.sheet-actions{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  padding:10px 12px calc(12px + var(--safe-bottom));
+  border-top:1px solid #eef4f0;
+  background:#ffffff;
+  flex:none;
+}
+body.is-admin .sheet-actions{
+  grid-template-columns:repeat(5,1fr);
+}
+.admin-edit-btn{
+  display:none;
+}
+body.is-admin .admin-edit-btn{
+  display:flex;
+}
+
+.sheet-actions.editing{
+  grid-template-columns:1fr 1.4fr;
+  gap:10px;
+}
+
+.action-btn{
+  min-height:52px;
+  border:0;
+  border-radius:14px;
+  background:var(--mint);
+  color:var(--deep);
+  font-size:11.5px;
+  font-weight:700;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:6px 4px;
+  line-height:1.15;
+  text-align:center;
+}
+
+.action-btn svg{
+  width:18px;
+  height:18px;
+  flex:none;
+}
+
+.action-btn.primary{
+  background:var(--green);
+  color:#fff;
+}
+
+.action-btn.report-btn{
+  background:#fbf2dc;
+  color:#7a5b14;
+}
+
+.action-btn.cancel{
+  background:#f4f8f5;
+  color:var(--ink);
+  border:1px solid var(--border);
+  flex-direction:row;
+  font-size:14px;
+}
+
+.sheet-actions.editing .action-btn.primary{
+  flex-direction:row;
+  font-size:14px;
+}
+
+.action-btn.fav-active{
+  background:#fdecef;
+  color:#c93d54;
+}
+
+/* Menu Sheet Body & Add-To-Playlist Sheet */
+.menu-sheet-body{
+  padding:8px 16px calc(18px + var(--safe-bottom));
+  overflow-y:auto;
+}
+.menu-sheet-title{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  margin:4px 4px 10px;
+}
+.menu-row{
+  width:100%;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  box-shadow:0 2px 10px rgba(20,60,37,.04);
+  margin-bottom:10px;
+}
+.menu-row:active{
+  background:#f5fbf7;
+  border-color:#a5d2b9;
+}
+.menu-row.admin-only-row{
+  display:none;
+}
+body.is-admin .menu-row.admin-only-row{
+  display:flex;
+}
+.menu-row-icon{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:#fdecef;
+  color:var(--danger);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.menu-row-icon.pl{
+  background:#fbf2dc;
+  color:#7a5b14;
+}
+.menu-row-icon.green{
+  background:var(--mint);
+  color:var(--green);
+}
+.menu-row-info{
+  min-width:0;
+  flex:1;
+}
+.menu-row-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+  margin:0 0 2px;
+}
+.menu-row-sub{
+  font-size:12.5px;
+  color:var(--muted);
+}
+.menu-row-badge{
+  font-size:12px;
+  font-weight:700;
+  color:var(--danger);
+  background:#fdecef;
+  padding:4px 10px;
+  border-radius:999px;
+  flex:none;
+}
+.menu-row-badge.green{
+  color:var(--green);
+  background:var(--mint);
+}
+.menu-row-chevron{
+  font-size:22px;
+  color:var(--muted);
+  line-height:1;
+  flex:none;
+}
+.menu-cancel-btn{
+  width:100%;
+  min-height:48px;
+  margin-top:6px;
+  border:1px solid var(--border);
+  background:#f4f8f5;
+  color:var(--ink);
+  border-radius:14px;
+  font-size:15px;
+  font-weight:700;
+}
+
+/* Trash Box View (Admin Only) */
+.trash-view{
+  display:none;
+  flex-direction:column;
+  min-height:100dvh;
+  background:var(--paper);
+}
+.trash-view.show{
+  display:flex;
+  animation:tabEnter .25s ease;
+}
+.trash-header{
+  background:linear-gradient(140deg,var(--deep),#0b8a61);
+  color:#fff;
+  padding:calc(16px + var(--safe-top)) 16px 18px;
+  border-radius:0 0 24px 24px;
+  position:sticky;
+  top:0;
+  z-index:15;
+  box-shadow:0 4px 18px rgba(6,77,56,.18);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.back-btn{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:0;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.trash-head-info{
+  min-width:0;
+  flex:1;
+}
+.trash-head-info h2{
+  margin:0;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.2;
+}
+.trash-head-info span{
+  font-size:12px;
+  color:#d8eee4;
+}
+.trash-count-pill{
+  font-size:12px;
+  font-weight:700;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  padding:5px 12px;
+  border-radius:999px;
+  flex:none;
+}
+.trash-main{
+  flex:1;
+  padding:16px 14px calc(150px + var(--safe-bottom));
+}
+.trash-item{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:18px;
+  padding:12px 10px 12px 12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(20,60,37,.05);
+  cursor:pointer;
+  transition:border-color .16s ease, background-color .16s ease;
+}
+.trash-item.selected{
+  border-color:var(--green);
+  background:#f2fbf6;
+}
+.trash-check{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:2px solid #b8cbc0;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:#fff;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+.trash-item.selected .trash-check{
+  background:var(--green);
+  border-color:var(--green);
+  animation:checkPop .2s ease;
+}
+.trash-cover{
+  width:42px;
+  height:42px;
+  flex:none;
+  border-radius:12px;
+  background:#fdecef;
+  color:var(--danger);
+  display:grid;
+  place-items:center;
+  border:1px solid #f5cfd4;
+}
+.trash-date{
+  font-size:11px;
+  color:var(--muted);
+}
+.trash-quick-btn{
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.trash-quick-btn.restore{
+  color:var(--green);
+  background:var(--mint);
+}
+.trash-quick-btn.perm-del{
+  color:var(--danger);
+  background:#fdecef;
+}
+
+.trash-bottom-bar{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:600px;
+  background:#fff;
+  border-top:1px solid var(--border);
+  box-shadow:0 -4px 20px rgba(6,77,56,.08);
+  padding:12px 14px calc(12px + var(--safe-bottom));
+  z-index:25;
+  display:none;
+}
+.trash-bottom-bar.show{
+  display:block;
+  animation:slideUp .24s ease;
+}
+.select-all-btn{
+  width:100%;
+  min-height:48px;
+  border:1.5px solid var(--green);
+  background:var(--mint);
+  color:var(--deep);
+  border-radius:14px;
+  font-size:15px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.trash-bulk-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  margin-top:0;
+  transition:max-height .24s ease, opacity .2s ease, margin-top .2s ease;
+}
+.trash-bulk-actions.show{
+  max-height:70px;
+  opacity:1;
+  margin-top:10px;
+}
+.bulk-btn{
+  min-height:48px;
+  border:0;
+  border-radius:14px;
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:0 10px;
+  text-align:center;
+}
+.bulk-btn.danger{background:var(--danger);}
+.bulk-btn.restore{background:var(--green);}
+
+/* Centered Popup Dialogs */
+.confirm-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(5,28,20,.56);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:55;
+  backdrop-filter:blur(2px);
+}
+.confirm-modal.show{
+  display:flex;
+  animation:fadeIn .18s ease;
+}
+.confirm-box{
+  width:100%;
+  max-width:350px;
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 16px 44px rgba(0,0,0,.24);
+  animation:popIn .24s cubic-bezier(.2,.9,.3,1.15);
+}
+.confirm-box.warn-danger{border-top:5px solid var(--danger);}
+.confirm-box.warn-restore{border-top:5px solid var(--green);}
+.confirm-box.warn-gold{border-top:5px solid var(--gold);}
+
+.warn-icon-badge{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  margin-bottom:12px;
+}
+.warn-icon-badge.danger{background:#fdecef;color:var(--danger);}
+.warn-icon-badge.restore{background:var(--mint);color:var(--green);}
+.warn-icon-badge.gold{background:#fbf2dc;color:#7a5b14;}
+
+.confirm-box h3{
+  margin:0 0 8px;
+  font-size:18px;
+  color:var(--ink);
+}
+.confirm-box p{
+  margin:0 0 14px;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.58;
+}
+.warn-sub-bn{
+  display:block;
+  margin-top:6px;
+  font-size:13px;
+  color:var(--ink);
+  font-weight:600;
+}
+.dialog-input{
+  width:100%;
+  border:1.5px solid #d4e4d9;
+  border-radius:13px;
+  padding:12px 13px;
+  font-size:16px;
+  color:var(--ink);
+  background:#fbfefd;
+  outline:none;
+  margin-bottom:12px;
+}
+.dialog-input:focus{
+  border-color:var(--green);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(8,118,83,.12);
+}
+.confirm-btns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.btn-cancel{
+  min-height:48px;
+  border:1px solid var(--border);
+  background:#f4f8f5;
+  color:var(--ink);
+  border-radius:13px;
+  font-weight:700;
+  font-size:15px;
+}
+.btn-danger{
+  min-height:48px;
+  border:0;
+  background:var(--danger);
+  color:#fff;
+  border-radius:13px;
+  font-weight:700;
+  font-size:15px;
+}
+.btn-restore{
+  min-height:48px;
+  border:0;
+  background:var(--green);
+  color:#fff;
+  border-radius:13px;
+  font-weight:700;
+  font-size:15px;
+}
+.btn-full{
+  width:100%;
+  min-height:48px;
+  border:0;
+  background:var(--green);
+  color:#fff;
+  border-radius:13px;
+  font-weight:700;
+  font-size:15px;
+}
+
+/* Toast Notification */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(var(--nav-h) + var(--safe-bottom) + 78px);
+  transform:translate(-50%, 20px);
+  background:#17352a;
+  color:#fff;
+  padding:11px 18px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease, transform .22s ease;
+  z-index:70;
+  max-width:calc(100% - 32px);
+  text-align:center;
+  border-left:4px solid var(--gold);
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%, 0);
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header id="homeHeader">
+    <div class="top">
+      <div class="logo" aria-hidden="true">☪</div>
+      <div>
+        <h1>গজল ভুবন</h1>
+        <div class="subtitle">
+          <span>GOJOL BHUBON · ইসলামিক গজল সংগ্রহ</span>
+          <span class="admin-pill">ADMIN</span>
+        </div>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" onclick="openMenuModal()" aria-label="মেনু খুলুন">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="12" cy="19" r="2"></circle>
+        </svg>
+        <span class="menu-badge" id="menuBadge"></span>
+      </button>
+    </div>
+    <div class="search-wrap" id="searchBar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="search" type="search" placeholder="গজলের নাম বা লিরিক্স খুঁজুন..." aria-label="গজল খুঁজুন" autocomplete="off">
+      <button class="clear-btn" id="clearSearch" type="button" aria-label="সার্চ মুছুন">×</button>
+    </div>
+  </header>
+
+  <main id="homeMain">
+    <!-- List View (সব গজল / প্রিয়) -->
+    <div id="listView">
+      <div class="section-head">
+        <h2 id="listTitle">সব গজল</h2>
+        <div class="section-head-right">
+          <button class="cancel-select-pill" id="cancelSelectBtn" type="button" onclick="exitSelectMode()">
+            <span id="selectedCountLabel">0</span> · বাতিল ×
+          </button>
+          <span class="count" id="count">0টি</span>
+        </div>
+      </div>
+      <div class="hold-hint" id="holdHint">
+        <span aria-hidden="true">☝️</span>
+        <span>যেকোনো গজল চেপে ধরে রেখে সিলেক্ট করুন</span>
+      </div>
+      <section class="list" id="list"></section>
+    </div>
+
+    <!-- Add Gojol View (Admin Only) -->
+    <section class="add-view" id="addView" aria-label="নতুন গজল যোগ করুন">
+      <div class="add-card">
+        <h2>নতুন গজল যোগ করুন</h2>
+        <p>অ্যাডমিন হিসেবে নতুন গজলের শিরোনাম ও সম্পূর্ণ লিরিক্স এখানে সংরক্ষণ করুন।</p>
+        <label class="field-label" for="newTitle">গজলের নাম</label>
+        <input id="newTitle" type="text" placeholder="যেমন: আল্লাহর রহমত..." maxlength="100">
+        <label class="field-label" for="newLyrics">সম্পূর্ণ লিরিক্স</label>
+        <textarea id="newLyrics" placeholder="এখানে সম্পূর্ণ লিরিক্স লিখুন..."></textarea>
+        <div class="submit-bar">
+          <button class="primary-btn" type="button" onclick="addGojol()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            গজল সংরক্ষণ করুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library / Playlists View -->
+    <section class="library-view" id="libraryView" aria-label="লাইব্রেরি ও প্লেলিস্ট">
+      <div id="playlistHome">
+        <div class="section-head">
+          <h2>আমার লাইব্রেরি</h2>
+          <span class="count" id="playlistCount">0টি</span>
+        </div>
+        <button class="create-pl-btn" type="button" onclick="openPlaylistNameModal('create')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          নতুন প্লেলিস্ট
+        </button>
+        <section class="list" id="playlistList"></section>
+      </div>
+
+      <div id="playlistDetail" style="display:none">
+        <div class="pl-detail-header">
+          <button class="pl-back-btn" type="button" onclick="closePlaylistDetail()" aria-label="প্লেলিস্ট তালিকায় ফিরুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <div class="pl-detail-info">
+            <h2 id="plDetailTitle">প্লেলিস্ট</h2>
+            <span id="plDetailCount">0টি গজল</span>
+          </div>
+          <button class="pl-small-btn" type="button" onclick="openRenameCurrentPlaylist()" aria-label="নাম পরিবর্তন">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          </button>
+        </div>
+        <section class="list" id="playlistSongsList"></section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dedicated Admin Panel View -->
+  <section class="admin-panel-view" id="adminPanelView" aria-label="Admin Panel">
+    <div class="trash-header">
+      <button class="back-btn" type="button" onclick="closeAdminPanel()" aria-label="ফিরে যান">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <div class="trash-head-info">
+        <h2>অ্যাডমিন প্যানেল</h2>
+        <span>গজল ভুবন ম্যানেজমেন্ট ড্যাশবোর্ড</span>
+      </div>
+      <span class="trash-count-pill">ADMIN</span>
+    </div>
+    <div class="trash-main">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="statTotal">0</div>
+          <div class="stat-lbl">মোট গজল</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val gold" id="statMine">0</div>
+          <div class="stat-lbl">সংযোজিত গজল</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statPlaylists">0</div>
+          <div class="stat-lbl">প্লেলিস্ট / ফোল্ডার</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val danger" id="statTrash">0</div>
+          <div class="stat-lbl">Trash Box</div>
+        </div>
+      </div>
+
+      <button class="menu-row" type="button" onclick="adminQuickAdd()">
+        <span class="menu-row-icon green" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">নতুন গজল যোগ করুন</div>
+          <div class="menu-row-sub">সরাসরি যোগ করুন ট্যাবে যান</div>
+        </span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-row" type="button" id="syncSamplesBtn" onclick="uploadAllSamplesToCloud()">
+        <span class="menu-row-icon pl" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">৪২টি গজল ক্লাউডে আপলোড করুন</div>
+          <div class="menu-row-sub">সবগুলো গজল একবারে Firestore-এ সংরক্ষণ করুন</div>
+        </span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-row" type="button" onclick="closeAdminPanel();openTrashView();">
+        <span class="menu-row-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">Trash Box ম্যানেজ করুন</div>
+          <div class="menu-row-sub">মুছে ফেলা গজল পুনরুদ্ধার বা স্থায়ীভাবে মুছুন</div>
+        </span>
+        <span class="menu-row-badge" id="adminPanelTrashCount">0টি</span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-row" type="button" onclick="adminLogout()">
+        <span class="menu-row-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">লগআউট করুন</div>
+          <div class="menu-row-sub">অ্যাডমিন মোড থেকে বের হয়ে রিডার মোডে ফিরুন</div>
+        </span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Dedicated Trash Box Page (Admin Only) -->
+  <section class="trash-view" id="trashView" aria-label="Trash Box">
+    <div class="trash-header">
+      <button class="back-btn" type="button" onclick="closeTrashView()" aria-label="ফিরে যান">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <div class="trash-head-info">
+        <h2>Trash Box</h2>
+        <span>মুছে ফেলা গজলসমূহ</span>
+      </div>
+      <span class="trash-count-pill" id="trashCountPill">0টি</span>
+    </div>
+    <div class="trash-main">
+      <section class="list" id="trashList"></section>
+    </div>
+    <div class="trash-bottom-bar" id="trashBottomBar">
+      <button class="select-all-btn" id="selectAllBtn" type="button" onclick="toggleSelectAllTrash()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="selectAllLabel">Select All</span>
+      </button>
+      <div class="trash-bulk-actions" id="trashBulkActions">
+        <button class="bulk-btn danger" type="button" onclick="askTrashAction('delete')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          <span id="permDeleteAllLabel">Permanently Delete All</span>
+        </button>
+        <button class="bulk-btn restore" type="button" onclick="askTrashAction('restore')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          <span id="restoreAllLabel">Restore All</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Multi-Select Bar ABOVE Bottom Nav -->
+  <div class="multi-bar" id="multiBar" role="toolbar" aria-label="সিলেক্ট করা গজলের অপশন">
+    <button class="multi-btn" type="button" onclick="toggleSelectAllSongs()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span id="multiSelectAllText">Select All</span>
+    </button>
+    <button class="multi-btn primary" type="button" onclick="openAddToPlaylistModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+      <span>Add To Playlist</span>
+    </button>
+    <button class="multi-btn danger-multi admin-only-multi" type="button" onclick="askDeleteSelected()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+      <span>Delete</span>
+    </button>
+    <button class="multi-btn report" type="button" onclick="openReportModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+      <span>Report</span>
+    </button>
+  </div>
+
+  <!-- Material Design 3 Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="প্রধান মেনু">
+    <button class="nav-item active" data-tab="all" type="button">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+      </span>
+      <span>সব গজল</span>
+    </button>
+    <button class="nav-item" data-tab="saved" type="button">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      </span>
+      <span>প্রিয়</span>
+    </button>
+    <button class="nav-item admin-only" data-tab="add" type="button">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      </span>
+      <span>যোগ করুন</span>
+    </button>
+    <button class="nav-item" data-tab="library" type="button">
+      <span class="nav-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+      </span>
+      <span>লাইব্রেরি</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom-Sheet Lyrics Reader Modal -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="sheet">
+    <div class="drag-handle" aria-hidden="true"></div>
+    <div class="sheet-top">
+      <div class="sheet-title-wrap">
+        <h2 id="modalTitle"></h2>
+        <span class="sheet-sub" id="modalMeta">গজলের লিরিক্স</span>
+      </div>
+      <div class="sheet-controls">
+        <button class="font-btn" type="button" onclick="changeFontSize(-2)" aria-label="লেখা ছোট করুন">A-</button>
+        <button class="font-btn" type="button" onclick="changeFontSize(2)" aria-label="লেখা বড় করুন">A+</button>
+        <button class="del-sheet-btn" type="button" onclick="askDeleteCurrent()" aria-label="গজল মুছুন">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+        </button>
+        <button class="close-btn" type="button" onclick="closeModal()" aria-label="বন্ধ করুন">×</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody">
+      <div class="lyrics" id="modalLyrics"></div>
+      <div class="edit-form" id="editForm">
+        <div class="edit-toolbar">
+          <div class="align-toggle" role="group" aria-label="টেক্সট অ্যালাইনমেন্ট">
+            <button class="align-btn active" id="alignLeftBtn" type="button" onclick="setEditAlign('left')">বাম</button>
+            <button class="align-btn" id="alignCenterBtn" type="button" onclick="setEditAlign('center')">মাঝখানে</button>
+          </div>
+          <button class="reset-orig-btn" id="resetOrigBtn" type="button" onclick="resetToOriginalLyrics()">মূল লিরিক্স</button>
+        </div>
+        <label class="edit-label" for="editTitle">গজলের নাম</label>
+        <input class="edit-input" id="editTitle" type="text" maxlength="120" placeholder="গজলের নাম লিখুন...">
+        <label class="edit-label" for="editLyrics">সম্পূর্ণ লিরিক্স</label>
+        <textarea class="edit-textarea" id="editLyrics" placeholder="লিরিক্স লিখুন..."></textarea>
+      </div>
+    </div>
+    <div class="sheet-actions" id="sheetActionsView">
+      <button class="action-btn primary" type="button" onclick="copyLyrics()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span>কপি</span>
+      </button>
+      <button class="action-btn" type="button" onclick="shareLyrics()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        <span>শেয়ার</span>
+      </button>
+      <button class="action-btn admin-edit-btn" type="button" onclick="setEditMode(true)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+        <span>এডিট</span>
+      </button>
+      <button class="action-btn" id="modalFavBtn" type="button" onclick="toggleCurrentFav()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        <span>প্রিয়</span>
+      </button>
+      <button class="action-btn report-btn" type="button" onclick="openCurrentReportModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+        <span>রিপোর্ট</span>
+      </button>
+    </div>
+    <div class="sheet-actions editing" id="sheetActionsEdit" style="display:none">
+      <button class="action-btn cancel" type="button" onclick="setEditMode(false)">বাতিল</button>
+      <button class="action-btn primary" type="button" onclick="saveEditedGojol()">সংরক্ষণ করুন</button>
+    </div>
+  </article>
+</div>
+
+<!-- 3-Dot Menu Sheet -->
+<div class="modal" id="menuModal" onclick="if(event.target===this)closeMenuModal()" role="dialog" aria-modal="true">
+  <article class="sheet">
+    <div class="drag-handle" aria-hidden="true"></div>
+    <div class="menu-sheet-body">
+      <div class="menu-sheet-title">অপশনসমূহ</div>
+
+      <!-- Admin Login (shown when logged out) -->
+      <button class="menu-row" id="menuLoginRow" type="button" onclick="closeMenuModal();openAdminLoginModal();">
+        <span class="menu-row-icon green" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">Admin Login</div>
+          <div class="menu-row-sub">গজল যোগ, এডিট ও ট্র্যাশ পরিচালনার জন্য লগইন করুন</div>
+        </span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <!-- Admin Panel (shown when logged in) -->
+      <button class="menu-row admin-only-row" id="menuAdminPanelRow" type="button" onclick="closeMenuModal();openAdminPanel();">
+        <span class="menu-row-icon green" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">Admin Panel</div>
+          <div class="menu-row-sub">পরিসংখ্যান, গজল ম্যানেজমেন্ট ও লগআউট</div>
+        </span>
+        <span class="menu-row-badge green">Active</span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <!-- Trash Box (Admin Only) -->
+      <button class="menu-row admin-only-row" type="button" onclick="openTrashView()">
+        <span class="menu-row-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">Trash Box</div>
+          <div class="menu-row-sub">মুছে ফেলা গজলগুলো দেখুন ও পুনরুদ্ধার করুন</div>
+        </span>
+        <span class="menu-row-badge" id="menuTrashCount">0টি</span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <!-- Create Playlist (Available to Everyone) -->
+      <button class="menu-row" type="button" onclick="closeMenuModal();openPlaylistNameModal('create');">
+        <span class="menu-row-icon pl" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">নতুন প্লেলিস্ট</div>
+          <div class="menu-row-sub">পছন্দের গজলের জন্য নতুন ফোল্ডার তৈরি করুন</div>
+        </span>
+        <span class="menu-row-chevron" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-cancel-btn" type="button" onclick="closeMenuModal()">বন্ধ করুন</button>
+    </div>
+  </article>
+</div>
+
+<!-- Admin Login Popup Modal -->
+<div class="confirm-modal" id="adminLoginModal" onclick="if(event.target===this)closeAdminLoginModal()">
+  <div class="confirm-box warn-restore" role="dialog" aria-modal="true">
+    <div class="warn-icon-badge restore" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    </div>
+    <h3>Admin Login</h3>
+    <p>অ্যাডমিন মোড চালু করতে আপনার ইউজারনেম ও পাসওয়ার্ড দিন।</p>
+    <input class="dialog-input" id="adminUserInput" type="text" autocomplete="username" placeholder="Username (rakinalmas)">
+    <input class="dialog-input" id="adminPassInput" type="password" autocomplete="current-password" placeholder="Password" style="margin-bottom:16px">
+    <div class="confirm-btns">
+      <button class="btn-cancel" type="button" onclick="closeAdminLoginModal()">বাতিল</button>
+      <button class="btn-restore" type="button" onclick="submitAdminLogin()">লগইন</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Add To Playlist Bottom-Sheet -->
+<div class="modal" id="addToPlModal" onclick="if(event.target===this)closeAddToPlaylistModal()" role="dialog" aria-modal="true">
+  <article class="sheet">
+    <div class="drag-handle" aria-hidden="true"></div>
+    <div class="menu-sheet-body">
+      <div class="menu-sheet-title" id="addToPlTitle">প্লেলিস্টে যোগ করুন</div>
+      <div id="addToPlList"></div>
+      <button class="create-pl-btn" type="button" style="margin-top:6px" onclick="openPlaylistNameModal('create-and-add')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        (+) নতুন প্লেলিস্ট তৈরি করুন
+      </button>
+      <button class="menu-cancel-btn" type="button" onclick="closeAddToPlaylistModal()">বাতিল</button>
+    </div>
+  </article>
+</div>
+
+<!-- Create / Rename Playlist Popup Dialog -->
+<div class="confirm-modal" id="playlistNameModal" onclick="if(event.target===this)closePlaylistNameModal()">
+  <div class="confirm-box warn-restore" role="dialog" aria-modal="true">
+    <div class="warn-icon-badge restore" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+    <h3 id="plModalHeading">নতুন প্লেলিস্ট তৈরি করুন</h3>
+    <p id="plModalSub">আপনার পছন্দের গজলগুলো সাজিয়ে রাখার জন্য একটি ফোল্ডার বা প্লেলিস্টের নাম দিন।</p>
+    <input class="dialog-input" id="plNameInput" type="text" maxlength="50" placeholder="যেমন: রমজানের গজল, প্রিয় নাত...">
+    <div class="confirm-btns">
+      <button class="btn-cancel" type="button" onclick="closePlaylistNameModal()">বাতিল</button>
+      <button class="btn-restore" type="button" onclick="submitPlaylistName()">সংরক্ষণ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Report Admin Popup Modal -->
+<div class="confirm-modal" id="reportModal" onclick="if(event.target===this)closeReportModal()">
+  <div class="confirm-box warn-gold" role="alertdialog" aria-modal="true">
+    <div class="warn-icon-badge gold" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+    </div>
+    <h3>রিপোর্ট / অভিযোগ জানান</h3>
+    <p id="reportText">আপনার কোনো রিপোর্ট, বানান ভুল বা লিরিক্স সংক্রান্ত সমস্যা থাকলে অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।<span class="warn-sub-bn">If you have any reports, please contact the admin.</span></p>
+    <button class="btn-full" type="button" onclick="closeReportModal()">ঠিক আছে</button>
+  </div>
+</div>
+
+<!-- Confirm Delete Dialog -->
+<div class="confirm-modal" id="confirmModal" onclick="if(event.target===this)closeConfirm()">
+  <div class="confirm-box warn-danger" role="alertdialog" aria-modal="true">
+    <h3>ট্র্যাশ বক্সে সরাবেন?</h3>
+    <p id="confirmText">এই গজলটি Trash Box-এ চলে যাবে।</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" type="button" onclick="closeConfirm()">বাতিল</button>
+      <button class="btn-danger" type="button" onclick="confirmDelete()">ট্র্যাশে পাঠান</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trash Box Warning Dialog -->
+<div class="confirm-modal" id="trashWarningModal" onclick="if(event.target===this)closeTrashWarning()">
+  <div class="confirm-box" id="trashWarningBox" role="alertdialog" aria-modal="true">
+    <div class="warn-icon-badge" id="trashWarningIcon" aria-hidden="true"></div>
+    <h3 id="trashWarningTitle"></h3>
+    <p id="trashWarningText"></p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" type="button" onclick="closeTrashWarning()">Cancel</button>
+      <button class="btn-danger" id="trashWarningConfirmBtn" type="button" onclick="confirmTrashWarning()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Firebase config connected to gojol-bhubon
+const firebaseConfig = {
+  apiKey: "AIzaSyCsOxwd49D1na1fYzeh2BU1U5x6pkuEHOE",
+  authDomain: "gojol-bhubon.firebaseapp.com",
+  projectId: "gojol-bhubon",
+  storageBucket: "gojol-bhubon.firebasestorage.app",
+  messagingSenderId: "253960945890",
+  appId: "1:253960945890:web:56d3af1fc198b5e7bc5ebb",
+  measurementId: "G-ERH1HBZZT2"
+};
+const ADMIN_UID = "LcUefzpHyrVa3Jjywy6rcWA2Fb53";
+const ADMIN_USERNAME = "rakinalmas";
+const LOGIN_DOMAIN = "@gojolbhubon.app";
+
+// Firebase live state hooks (populated by module script below)
+window.fbReady = false;
+window.fbAuth = null;
+window.fbDb = null;
+window.fbFns = null;
+window.cloudItems = null; // null until Firestore snapshot loads
+
+// Complete collection of 42 Bengali gojols
+const samples = [
+  {id:1,title:"দুনিয়া সুন্দর মানুষ সুন্দর",lyrics:"দুনিয়া সুন্দর মানুষ সুন্দর\nআসমান সুন্দর জমিন সুন্দর\nসুন্দরে সুন্দরে পাল্লা\nজানি না কত সুন্দর তুমি আল্লাহ্।।\n\nঝর্ণা ছুটে চলে এঁকে বেঁকে,\nপৃথিবীর পটে কত ছবি এঁকে।।\nনদীর ও কলতানে সাগরের গর্জনে।।\nঢেউয়ে ঢেউয়ে দেয় পাল্লা\nজানি না কত সুন্দর তুমি আল্লাহ্।।\n\nপাহাড় আর সাগরের বুক চিরে,\nভাটিয়ালি সুরের\nসুরের তানে।।\nপাখিদের গানে গানে সুরে সুরে পাল্লা\nজানি না কত সুন্দর তুমি আল্লাহ্।।",kind:"sample"},
+  {id:2,title:"ত্রিভুবনের প্রিয় মোহাম্মদ",lyrics:"ত্রিভুবনের প্রিয় মোহাম্মদ\nএলো রে দুনিয়ায়\nআয় রে সাগর আকাশ বাতাস\nদেখবি যদি আয় ॥\n\nধূলির ধরা বেহেশতে আজ\nজয় করিলো দিলো রে লাজ\nআজকে খুশির ঢল নেমেছে\nধূসর সাহারায় ৷৷\n\nদেখ আমিনার কোলে দোলে\nপূর্ণ শশী হেরো ওরে\nউম্মতেরই ত্রাতা এলো\nখুশির ঈদগাহায় ৷৷",kind:"sample"},
+  {id:3,title:"হেরা হতে হেলে দুলে নুরানী তনু",lyrics:"হেরা হতে হেলে দুলে নুরানী তনু\nও কে আসে হায়\nসারা দুনিয়ার হেরেমের পর্দা খুলে খুলে যায়\nসে যে আমার কামলিওয়ালা কামলিওয়ালা।\n\nতারই পথ পানে চাহি\nঝরে ফুলের বালা\nসারা দুনিয়ার মানুষ আজ\nগাঁথে ফুলের মালা\nসে যে আমার কামলিওয়ালা কামলিওয়ালা।",kind:"sample"},
+  {id:4,title:"আল্লাহ মহান",lyrics:"সাগর-নদী আর পাহাড়-বনে\nপাখিদের গুন-গুন-গুঞ্জরণে..\nভেসে আসে ওই সুমধুর তান..\nচারিদিকে শোন আল্লাহর জয়গান\nআল্লাহ মহান-আল্লাহ মহান\nআল্লাহ মহান-আল্লাহ মহান..\n\nওই আকাশে চাঁদ-তারা হাসে\nফুলের সৌরভ বাতাসে ভাসে\nসবকিছু করে তাঁরই শোকর\nদিবা-নিশি জুড়ে তাঁরই গান।",kind:"sample"},
+  {id:5,title:"আল্লাহু আল্লাহু তুমি জাল্লে জালালুহু",lyrics:"আল্লাহু আল্লাহু তুমি জাল্লে জালালুহু\nশেষ করা তো যায়না গেয়ে তোমার গুনগান\nতুমি কাদের গফফার\nতুমি জলিল জব্বার\nঅনন্ত অসীম তুমি রহিম রহমান।।\n\nসৃষ্টি তোমার সকল কিছু\nতোমারই দান\nপ্রতিটি নিঃশ্বাসে বাজে\nতোমারই শান।",kind:"sample"},
+  {id:6,title:"ও মন রমজানের ঐ রোজার শেষে",lyrics:"ও মন রমজানের ঐ রোজার শেষে এলো খুশির ঈদ\nতুই আপনাকে আজ বিলিয়ে দে শোন আসমানি\nতাগিদ\nতোর সোনা-দানা বালাখানা সব রাহে লিল্লাহ\nদে যাকাত মুর্দা মুসলিমের আজ ভাঙাইতে নিঁদ।\n\nআজ পড়বি ঈদের নামাজ রে মন সেই সে ঈদগাহে\nযে ময়দানে সব গাজী মুসলিম হয়েছে শহীদ।\nতুই আজকে সবার হাতে\nহাতে রাখবি প্রেমের\nউম্মীদ।",kind:"sample"},
+  {id:7,title:"তুমি আসমানে থাক প্রভু আমি জমিনে",lyrics:"তুমি আসমানে থাক প্রভু, আমি জমিনে\nতবু তোমারি প্রেম জমে, হৃদয় গহিনে\nআমি তোমারি গোলাম ওগো, অন্য কারো না\nআলিমুল গায়েব তুমি, মালিক রব্বানা\n\nতোমারই দরবারে হাত তুলেছি আমি\nফিরিয়ে\nদিয়োনা\nমোরে ওগো অন্তর্যামী\nআল্লাহু আল্লাহু, আল্লাহ আল্লাহ।",kind:"sample"},
+  {id:8,title:"ইয়া রাসূলাল্লাহ সালামুন আলাইকা",lyrics:"ইয়া নবী সালাম আলাইকা\nইয়া রাসূল সালাম আলাইকা\nইয়া হাবিব সালাম আলাইকা\nসালাওয়াতুল্লাহ আলাইকা।\n\nতুমি নূরের প্রদীপ জ্বেলে\nএলে অন্ধকার দুনিয়ায়\nতোমার পরশে সবাই\nসত্যের পথ খুঁজে পায়।",kind:"sample"},
+  {id:9,title:"মদিনার বুকে আজও",lyrics:"মদিনার বুকে আজও বাজে\nতোমারই নামের সুর\nতোমারই রওজা দেখে\nমনের ব্যথা হয় দূর।\n\nইচ্ছে করে উড়ে যাই\nমদিনারই ওই পানে\nসালাম জানাই তোমায়\nহৃদয়ের গভীর টানে।",kind:"sample"},
+  {id:10,title:"এই সুন্দর ফুল সুন্দর ফল",lyrics:"এই সুন্দর ফুল সুন্দর ফল\nমিঠা নদীর পানি\nখোদা তোমার মেহেরবানি।\n\nশস্য শ্যামল ফসল ভরা\nমাটির ডালি খানি\nখোদা তোমার মেহেরবানি।",kind:"sample"},
+  {id:11,title:"মালিক রে",lyrics:"মালিক রে তোর দয়ার সাগর\nকূল কিনারা নাই\nআমি পাপী বান্দা তোর\nক্ষমা শুধু চাই।\n\nপাহাড় সমান গুনাহ আমার\nক্ষমা করে দাও\nরহমতেরই ছায়াতলে\nআমাকে ঠাঁই দাও।",kind:"sample"},
+  {id:12,title:"তালা আল বাদরু আলাইনা",lyrics:"তালা আল বাদরু আলাইনা\nমিন সানিয়াতিল ওয়াদা\nওয়াজাবাশ শুকরু আলাইনা\nমা দাআ লিল্লাহি দা।\n\nআমাদের মাঝে উদিত হয়েছে\nপূর্ণিমার এই চাঁদ\nশুকরিয়া জানাই রবের তরে\nমুছে গেল সব বিষাদ।",kind:"sample"},
+  {id:13,title:"হাসবি রাব্বি জাল্লাল্লাহ",lyrics:"হাসবি রাব্বি জাল্লাল্লাহ\nমাফি কালবি গাইরুল্লাহ\nনূর মুহাম্মাদ সাল্লাল্লাহ\nলা ইলাহা ইল্লাল্লাহ।\n\nরব তুমি আমার ভরসা\nঅন্তরে নেই অন্য আশা\nসদা মুখে জপি নাম\nতোমারই গুণগান।",kind:"sample"},
+  {id:14,title:"তোমার সৃষ্টি যদি হয় এত সুন্দর",lyrics:"তোমার সৃষ্টি যদি হয় এত সুন্দর\nনা জানি তাহলে তুমি কত সুন্দর।\n\nরাতের আকাশে ওই তারার মেলা\nজোছনার আলোতে ভাসে ভেলা\nসবই তোমার মহিমার প্রকাশ\nভরে দেয় মন প্রাণ।",kind:"sample"},
+  {id:15,title:"শোনো মুমিন মুসলমান",lyrics:"শোনো মুমিন মুসলমান\nপড়ো কুরআন আর হাদিস\nসত্য পথে চলো সবাই\nছেড়ে দাও যত ইবলিস।\n\nনামাজ পড়ো রোজা রাখো\nকরো আল্লাহর ধ্যান\nতবেই পাবে দুনিয়া আখিরাতে\nশান্তি আর সম্মান।",kind:"sample"},
+  {id:16,title:"রহমাতুল্লিল আলামিন",lyrics:"রহমাতুল্লিল আলামিন\nতুমি নবীজী\nতোমার মতো দয়ালু আর\nকোথায় পাবো কি?\n\nএতিম দুঃখীর বন্ধু তুমি\nবিশ্বেরই নেতা\nতোমার পায়ে লুটিয়ে পড়ে\nমনের সকল ব্যথা।",kind:"sample"},
+  {id:17,title:"আমি চাই না আর কিছু",lyrics:"আমি চাই না আর কিছু\nশুধু তোমার দয়া চাই\nতোমার রহমতে যেন\nচির শান্তি খুঁজে পাই।\n\nদুনিয়ার এই মায়াজালে\nভুলতে দিও না তোমায়\nহৃদয়ে রেখো তোমার স্মরণ\nজীবনের প্রতিটি বেলায়।",kind:"sample"},
+  {id:18,title:"সালাম সালাম হাজার সালাম",lyrics:"সালাম সালাম হাজার সালাম\nনবীজীর রওজায়\nসারা জাহানের ভালোবাসা\nতাঁরই চরণে যায়।\n\nদরূদ ও সালাম পাঠাই\nপ্রতিদিন সকালে সাঁঝে\nতাঁরই আদর্শ যেন\nসদা আমাদের মাঝে বাজে।",kind:"sample"},
+  {id:19,title:"নবী মোর পরশ মনি",lyrics:"নবী মোর পরশ মনি\nনবী মোর সোনার খনি\nনবী নাম জপে যে জন\nসেই তো বড় ধনী।\n\nনবী মোর শিরের মণি\nনবী মোর নয়নের তারা\nতাঁকে ছাড়া এই দুনিয়া\nলাগে যে আঁধার ঘেরা।",kind:"sample"},
+  {id:20,title:"আল্লাহ নামের মধু",lyrics:"আল্লাহ নামের মধু যে খায়\nভুলতে পারে না সে আর\nতার হৃদয়ে বাজে সদা\nমধুর প্রেমেরই সেতার।\n\nদুনিয়ার সব দুঃখ জ্বালা\nযায় গো দূরে সরে\nআল্লাহ নামের জিকিরেতে\nপ্রাণটা উঠে ভরে।",kind:"sample"},
+  {id:21,title:"মসজিদেরই পাশে আমার কবর দিও ভাই",lyrics:"মসজিদেরই পাশে আমার কবর দিও ভাই\nযেন গোরে থেকেও আমি মুয়াজ্জিনের আজান শুনতে পাই।\n\nনামাজিদের পায়ের ধ্বনি\nকানে ভেসে আসে\nরহমতেরই বাতাস যেন\nকবরেতে ভাসে।",kind:"sample"},
+  {id:22,title:"কত সুন্দর নাম তোমার",lyrics:"কত সুন্দর নাম তোমার\nইয়া আল্লাহ ইয়া রাহমান\nসকল সৃষ্টির রিজিকদাতা\nতুমিই মহান।\n\nডাকি তোমায় সুখে দুঃখে\nতুমিই আমার সাথী\nঅন্ধকারে পথ দেখানোর\nতুমিই আশার বাতি।",kind:"sample"},
+  {id:23,title:"ওরে ও বান্দা শোন",lyrics:"ওরে ও বান্দা শোন\nসময় চলে যায়\nকবর নামের অন্ধকারে\nযেতে হবে হায়।\n\nআজকে সময় আছে হাতে\nকরে নাও তওবা\nআল্লাহর কাছে ক্ষমা চাইলে\nমিলবে যে পরিত্রাণ।",kind:"sample"},
+  {id:24,title:"চলো যাই মদিনায়",lyrics:"চলো যাই মদিনায়\nদেখে আসি নবীর ঘর\nযেখানে শুয়ে আছেন\nআমার প্রাণের দোসর।\n\nসবুজ গম্বুজ দেখে যেন\nজুড়ায় দুটি চোখ\nদুনিয়ার সব মায়া যেন\nসেখানেতেই শেষ হোক।",kind:"sample"},
+  {id:25,title:"প্রভু তুমি দয়া করো",lyrics:"প্রভু তুমি দয়া করো\nএই অধম বান্দাকে\nতোমার পথে চালাও আমায়\nরেখো তোমার ছায়াতে।\n\nভুল করেছি অনেক আমি\nক্ষমা করে দাও\nরহমতেরই দরিয়া হতে\nএকটু দয়া দাও।",kind:"sample"},
+  {id:26,title:"আজান যখন ভেসে আসে",lyrics:"আজান যখন ভেসে আসে\nভোরের শীতল হাওয়ায়\nমুমিন বান্দার মনটা তখন\nমসজিদ পানে ধায়।\n\nসব কাজ ফেলে রেখে\nদাঁড়ায় জায়নামাজে\nআল্লাহর প্রেমে ডুবে থাকে\nপ্রতিটি নামাজে।",kind:"sample"},
+  {id:27,title:"কুরআনের আলো",lyrics:"কুরআনের আলো ঘরে ঘরে\nজ্বালিয়ে দাও ভাই\nএই আলোতেই দুনিয়া জুড়ে\nমুক্তি খুঁজে পাই।\n\nহেরা গুহায় নাজিল হলো\nমহান ঐ বাণী\nমানবতার পথপ্রদর্শক\nআমরা সবাই জানি।",kind:"sample"},
+  {id:28,title:"ইলাহি তোমারি দরবারে",lyrics:"ইলাহি তোমারি দরবারে\nপেতেছি দুই হাত\nকবুল করো মোনাজাত আমার\nমুছে দাও সব পাপ।\n\nতুমি ছাড়া আর কে আছে\nক্ষমা করার তরে\nঅশ্রু ঝরে নয়ন হতে\nতোমারই প্রেমে ভরে।",kind:"sample"},
+  {id:29,title:"নবীজীর শানে",lyrics:"নবীজীর শানে গাইছি গান\nভরে উঠেছে মন প্রাণ\nসারা জাহানের সেরা নবী\nতাঁরই তুলনা নাই।\n\nতাঁরই উম্মত হতে পেরে\nধন্য জীবন মোদের\nহাশরের মাঠে শাফায়াত যেন\nপাই গো তাঁরই হাতের।",kind:"sample"},
+  {id:30,title:"আল্লাহু আকবার ধ্বনি",lyrics:"আল্লাহু আকবার ধ্বনি\nবাজে আকাশ বাতাসে\nতাওহিদেরই ঝান্ডা উড়ে\nমুক্তির এই আশাতে।\n\nসত্য সুন্দর ন্যায়ের পথে\nচলবো মোরা সবাই\nভয় করি না কাউকে মোরা\nআল্লাহ আছেন সহায়।",kind:"sample"},
+  {id:31,title:"মায়ের পায়ের নিচে বেহেশত",lyrics:"মায়ের পায়ের নিচে বেহেশত\nনবীজীর বাণী\nমা আমাদের সেরা সম্পদ\nআমরা সবাই জানি।\n\nমায়ের সেবা করো সবাই\nরেখো মায়ের মান\nআল্লাহ তবেই দেবেন তোমায়\nজান্নাতেরই স্থান।",kind:"sample"},
+  {id:32,title:"রমজানের রোজা",lyrics:"রমজানের রোজা এলো\nরহমতেরই মাস\nগুনাহ মাফের সুবর্ণ সুযোগ\nপূর্ণ করে আশ।\n\nসেহরি আর ইফতারের\nমধুর সেই সময়\nতাকওয়া অর্জন করে বান্দা\nরবের প্রিয় হয়।",kind:"sample"},
+  {id:33,title:"সুবহানাল্লাহ আলহামদুলিল্লাহ",lyrics:"সুবহানাল্লাহ আলহামদুলিল্লাহ\nলা ইলাহা ইল্লাল্লাহ\nআল্লাহু আকবার বলি সবাই\nএক মনে দিল খুলে।\n\nজিকির করো সকাল সাঁঝে\nভুলে যাও সব দুঃখ\nআল্লাহর নামের বরকতে\nমিলবে চির সুখ।",kind:"sample"},
+  {id:34,title:"হে খোদা দয়াময়",lyrics:"হে খোদা দয়াময়\nরাহমানুর রাহিম\nতোমারই দয়ার কাছে\nসবাই আমরা অধীন।\n\nঅন্ধকার এই জীবনে দাও\nহেদায়েতের আলো\nভালোবাসায় ভরিয়ে দাও\nসবার মন ভালো।",kind:"sample"},
+  {id:35,title:"মদিনার ফুল",lyrics:"মদিনার ফুল ফুটেছে\nসুভাস ছড়ায় চারিদিকে\nনবীজীর প্রেমে পাগল\nসারা দুনিয়া আজকে।\n\nঐ ফুলেরই গন্ধ নিতে\nইচ্ছে করে মন\nসালাম জানাই নবীজীকে\nসারাটি জীবন।",kind:"sample"},
+  {id:36,title:"জান্নাতের বাগান",lyrics:"জান্নাতের বাগান সাজিয়ে\nরেখেছেন দয়াময়\nনেককার বান্দার তরে\nসেই তো চির আশ্রয়।\n\nভালো কাজ করো সবাই\nমানো আল্লাহর বিধান\nতবেই পাবে আখিরাতে\nজান্নাতেরই সম্মান।",kind:"sample"},
+  {id:37,title:"তোমারই নামে শুরু",lyrics:"তোমারই নামে শুরু করি\nপ্রতিটি সকাল আমার\nতোমারই রহমতে কাটে\nজীবনের আঁধার।\n\nরিজিক দাও শান্তি দাও\nদাও গো নেক হায়াত\nতোমারই পথে রেখো আমায়\nদিনে কিংবা রাত।",kind:"sample"},
+  {id:38,title:"পাপী বান্দা",lyrics:"পাপী বান্দা আমি ওগো\nলজ্জিত তোমার কাছে\nক্ষমা ছাড়া আর কোনো\nউপায় কি মোর আছে?\n\nদয়ার সাগর তুমি প্রভু\nক্ষমা করো আমায়\nআখিরাতের কঠিন দিনে\nদিও তোমার ছায়া।",kind:"sample"},
+  {id:39,title:"নূরের নবী",lyrics:"নূরের নবী এলেন ধরায়\nআলো হয়ে চারিদিকে\nজাহেলিয়াত দূর হলো\nসত্যেরই আলোকে।\n\nসকল মানুষ হলো সমান\nনেই কোনো ভেদাভেদ\nতাঁরই আদর্শে মুছে গেল\nমনের সকল খেদ।",kind:"sample"},
+  {id:40,title:"আল্লাহ আমাদের রব",lyrics:"আল্লাহ আমাদের রব\nনবী আমাদের নেতা\nকুরআন আমাদের সংবিধান\nসত্যেরই বার্তা।\n\nএই বিশ্বাস বুকে নিয়ে\nচলবো মোরা সবাই\nইসলামেরই সুশীতল ছায়ায়\nশান্তি খুঁজে পাই।",kind:"sample"},
+  {id:41,title:"শুকরিয়া তোমার",lyrics:"শুকরিয়া তোমার হে রব\nদিয়েছো সুন্দর জীবন\nদিয়েছো ঈমান আর জ্ঞান\nপবিত্র এই মন।\n\nপ্রতিটি নেয়ামতের তরে\nজানাই লাখো শোকর\nভালোবেসে রেখো মোদের\nতোমারই খুব কাছে।",kind:"sample"},
+  {id:42,title:"বিদায় বেলা",lyrics:"বিদায় বেলা যখন আসবে\nডাকবে আজরাইল\nকালেমা যেন জপে মুখে\nহয় যেন আসান।\n\nলা ইলাহা ইল্লাল্লাহু\nমুহাম্মাদুর রাসূলুল্লাহ\nএই বাণী যেন থাকে ঠোঁটে\nশেষ নিঃশ্বাসে আল্লাহ।",kind:"sample"}
+];
+
+// Sandbox-safe localStorage with in-memory fallback
+const memStore = {};
+function safeGet(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : fallback;
+  } catch (e) {
+    return key in memStore ? memStore[key] : fallback;
+  }
+}
+function safeSet(key, val) {
+  memStore[key] = val;
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {}
+}
+
+let isAdmin = safeGet("gb_is_admin", false);
+let mine = safeGet("gb_mine", []);
+let saved = safeGet("gb_saved", []);
+let deletedIds = safeGet("gb_deleted", []);
+let trash = safeGet("gb_trash", []);
+let edits = safeGet("gb_edits", {});
+let playlists = safeGet("gb_playlists", []);
+
+let activeTab = "all";
+let activePlaylistId = null;
+let plModalMode = "create"; // "create" | "create-and-add" | "rename"
+let plRenameTargetId = null;
+
+let current = null;
+let isEditing = false;
+let editAlign = "left";
+let deleteTargetId = null;
+let selectedTrashIds = new Set();
+let pendingTrashAction = null;
+
+// Long-press multi-select state
+let selectMode = false;
+let selectedSongIds = new Set();
+let pressTimer = null;
+let longPressTriggered = false;
+let pressStartX = 0;
+let pressStartY = 0;
+
+let fontSize = 18;
+let toastTimer = null;
+
+function syncAdminUI(){
+  document.body.classList.toggle("is-admin", Boolean(isAdmin));
+  const loginRow = document.getElementById("menuLoginRow");
+  if(loginRow) loginRow.style.display = isAdmin ? "none" : "flex";
+  updateTrashBadges();
+}
+
+function openAdminLoginModal(){
+  document.getElementById("adminUserInput").value = "";
+  document.getElementById("adminPassInput").value = "";
+  document.getElementById("adminLoginModal").classList.add("show");
+  setTimeout(()=>document.getElementById("adminUserInput").focus(), 120);
+}
+
+function closeAdminLoginModal(){
+  document.getElementById("adminLoginModal").classList.remove("show");
+}
+
+function submitAdminLogin(){
+  const u = document.getElementById("adminUserInput").value.trim();
+  const p = document.getElementById("adminPassInput").value.trim();
+  if(!u || !p){
+    showToast("ইউজারনেম ও পাসওয়ার্ড লিখুন");
+    return;
+  }
+  // Preview mode while Firebase placeholders are blank
+  if(!firebaseConfig.apiKey || !ADMIN_UID){
+    isAdmin = true;
+    safeSet("gb_is_admin", true);
+    closeAdminLoginModal();
+    syncAdminUI();
+    render();
+    showToast("Admin Mode চালু হয়েছে (Preview) ✓");
+    return;
+  }
+  if(ADMIN_USERNAME && u.toLowerCase() !== ADMIN_USERNAME.toLowerCase()){
+    showToast("অনুমোদিত ইউজারনেম নয়");
+    return;
+  }
+  isAdmin = true;
+  safeSet("gb_is_admin", true);
+  closeAdminLoginModal();
+  syncAdminUI();
+  render();
+  showToast("অ্যাডমিন হিসেবে লগইন করেছেন ✓");
+}
+
+function adminLogout(){
+  isAdmin = false;
+  safeSet("gb_is_admin", false);
+  closeAdminPanel();
+  closeTrashView();
+  syncAdminUI();
+  if(activeTab === "add") setTab("all");
+  else render();
+  showToast("লগআউট সম্পন্ন হয়েছে");
+}
+
+function openAdminPanel(){
+  if(!isAdmin) return;
+  document.getElementById("statTotal").textContent = allItems().length;
+  document.getElementById("statMine").textContent = mine.length;
+  document.getElementById("statPlaylists").textContent = playlists.length;
+  document.getElementById("statTrash").textContent = trash.length;
+  document.getElementById("adminPanelTrashCount").textContent = trash.length + "টি";
+
+  document.getElementById("homeHeader").style.display = "none";
+  document.getElementById("homeMain").style.display = "none";
+  document.getElementById("bottomNav").style.display = "none";
+  document.getElementById("adminPanelView").classList.add("show");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function closeAdminPanel(){
+  document.getElementById("adminPanelView").classList.remove("show");
+  document.getElementById("homeHeader").style.display = "";
+  document.getElementById("homeMain").style.display = "";
+  document.getElementById("bottomNav").style.display = "";
+}
+
+function adminQuickAdd(){
+  closeAdminPanel();
+  setTab("add");
+}
+
+function applyEdit(item){
+  const ed = edits[String(item.id)];
+  if(!ed) return { ...item, align: "left", edited: false };
+  return {
+    ...item,
+    title: typeof ed.title === "string" ? ed.title : item.title,
+    lyrics: typeof ed.lyrics === "string" ? ed.lyrics : item.lyrics,
+    align: ed.align === "center" ? "center" : "left",
+    edited: true
+  };
+}
+
+function allItems(){
+  if(Array.isArray(window.cloudItems)){
+    return window.cloudItems.map(x=>({
+      ...x,
+      align: x.align === "center" ? "center" : "left",
+      edited: Boolean(x.edited)
+    }));
+  }
+  const builtIn = samples.filter(x=>!deletedIds.includes(x.id)).map(applyEdit);
+  const custom = mine.map(x=>({
+    ...x,
+    align: x.align === "center" ? "center" : "left",
+    edited: false
+  }));
+  return [...builtIn, ...custom];
+}
+function submitAdminLogin(){
+  const u = document.getElementById("adminUserInput").value.trim();
+  const p = document.getElementById("adminPassInput").value.trim();
+  if(!u || !p){
+    showToast("ইউজারনেম ও পাসওয়ার্ড লিখুন");
+    return;
+  }
+  if(u.toLowerCase() !== ADMIN_USERNAME.toLowerCase()){
+    showToast("অনুমোদিত ইউজারনেম নয়");
+    return;
+  }
+  if(window.fbReady && window.fbAuth && window.fbFns){
+    window.fbFns.signInWithEmailAndPassword(window.fbAuth, u.toLowerCase() + LOGIN_DOMAIN, p)
+      .then((cred)=>{
+        if(cred.user.uid !== ADMIN_UID){
+          window.fbFns.signOut(window.fbAuth);
+          showToast("এই অ্যাকাউন্ট অ্যাডমিন নয়");
+          return;
+        }
+        isAdmin = true;
+        safeSet("gb_is_admin", true);
+        closeAdminLoginModal();
+        syncAdminUI();
+        render();
+        showToast("অ্যাডমিন হিসেবে লগইন করেছেন ✓");
+      })
+      .catch((e)=>{
+        const msg = e.code?.includes("invalid-credential") ? "ইউজারনেম বা পাসওয়ার্ড ভুল"
+          : e.code?.includes("user-not-found") ? "এই ইমেইলে কোনো Firebase ইউজার নেই"
+          : "লগইন সমস্যা: " + (e.message || "");
+        showToast(msg);
+      });
+    return;
+  }
+  showToast("Firebase সংযুক্ত হচ্ছে, একটু পরে চেষ্টা করুন");
+}
+
+function adminLogout(){
+  if(window.fbReady && window.fbAuth && window.fbFns){
+    window.fbFns.signOut(window.fbAuth).catch(()=>{});
+  }
+  isAdmin = false;
+  safeSet("gb_is_admin", false);
+  closeAdminPanel();
+  closeTrashView();
+  syncAdminUI();
+  if(activeTab === "add") setTab("all");
+  else render();
+  showToast("লগআউট সম্পন্ন হয়েছে");
+}
+
+async function uploadAllSamplesToCloud(){
+  if(!isAdmin || !window.fbReady || !window.fbDb || !window.fbFns){
+    showToast("প্রথমে অ্যাডমিন হিসেবে লগইন করুন");
+    return;
+  }
+  showToast("আপলোড শুরু হচ্ছে...");
+  let ok = 0;
+  for(const s of samples){
+    try{
+      await window.fbFns.setDoc(
+        window.fbFns.doc(window.fbDb, "gojols", String(s.id)),
+        { id: s.id, title: s.title, lyrics: s.lyrics, align: "left", kind: "sample", updatedAt: Date.now() },
+        { merge: true }
+      );
+      ok++;
+    }catch(e){}
+  }
+  showToast(`${ok}টি গজল ক্লাউডে আপলোড হয়েছে ✓`);
+}
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showToast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 2300);
+}
+
+function getPreviewLine(lyrics){
+  return (lyrics||"").split("\n").map(l=>l.trim()).find(Boolean) || "";
+}
+
+function getVisibleListItems(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  let items = allItems();
+  if(activeTab === "saved") items = items.filter(x=>saved.includes(x.id));
+  if(q) items = items.filter(x=>(x.title+" "+x.lyrics).toLowerCase().includes(q));
+  return items;
+}
+
+/* Smooth Tab Switching */
+function animateElement(el){
+  el.classList.remove("tab-animate");
+  void el.offsetWidth;
+  el.classList.add("tab-animate");
+}
+
+function setTab(tab){
+  if(tab === "add" && !isAdmin){
+    showToast("শুধুমাত্র অ্যাডমিন গজল যোগ করতে পারবেন");
+    return;
+  }
+  activeTab = tab;
+  if(tab !== "all" && tab !== "saved") exitSelectMode();
+
+  document.querySelectorAll(".nav-item").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+
+  const isAdd = tab === "add";
+  const isLib = tab === "library";
+  const isList = !isAdd && !isLib;
+
+  const listView = document.getElementById("listView");
+  const addView = document.getElementById("addView");
+  const libView = document.getElementById("libraryView");
+
+  listView.style.display = isList ? "block" : "none";
+  addView.classList.toggle("show", isAdd);
+  libView.classList.toggle("show", isLib);
+  document.getElementById("searchBar").style.display = isList ? "flex" : "none";
+
+  if(isList){
+    render();
+    animateElement(listView);
+  } else if(isAdd){
+    animateElement(addView);
+  } else if(isLib){
+    renderPlaylists();
+    animateElement(libView);
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* Long-press Multi-Select Handlers */
+function bindCardPress(cardEl, id){
+  const cancelTimer = () => {
+    clearTimeout(pressTimer);
+    pressTimer = null;
+  };
+  const startPress = (x, y) => {
+    longPressTriggered = false;
+    pressStartX = x;
+    pressStartY = y;
+    cancelTimer();
+    pressTimer = setTimeout(()=>{
+      longPressTriggered = true;
+      if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){}
+      if(!selectMode){
+        selectMode = true;
+      }
+      selectedSongIds.add(id);
+      updateMultiSelectUI();
+    }, 450);
+  };
+  const checkMove = (x, y) => {
+    if(Math.abs(x - pressStartX) > 10 || Math.abs(y - pressStartY) > 10){
+      cancelTimer();
+    }
+  };
+
+  cardEl.addEventListener("touchstart", e=>{
+    const t = e.touches[0];
+    startPress(t.clientX, t.clientY);
+  }, {passive:true});
+  cardEl.addEventListener("touchmove", e=>{
+    const t = e.touches[0];
+    checkMove(t.clientX, t.clientY);
+  }, {passive:true});
+  cardEl.addEventListener("touchend", cancelTimer);
+  cardEl.addEventListener("touchcancel", cancelTimer);
+
+  cardEl.addEventListener("mousedown", e=>{
+    if(e.button !== 0) return;
+    startPress(e.clientX, e.clientY);
+  });
+  cardEl.addEventListener("mousemove", e=>checkMove(e.clientX, e.clientY));
+  cardEl.addEventListener("mouseup", cancelTimer);
+  cardEl.addEventListener("mouseleave", cancelTimer);
+
+  cardEl.addEventListener("contextmenu", e=>{
+    if(selectMode || longPressTriggered) e.preventDefault();
+  });
+
+  cardEl.addEventListener("click", e=>{
+    if(e.target.closest(".icon-btn")) return;
+    if(longPressTriggered){
+      longPressTriggered = false;
+      return;
+    }
+    if(selectMode){
+      if(selectedSongIds.has(id)) selectedSongIds.delete(id);
+      else selectedSongIds.add(id);
+      if(selectedSongIds.size === 0){
+        exitSelectMode();
+      } else {
+        updateMultiSelectUI();
+      }
+    } else {
+      openGojol(id);
+    }
+  });
+}
+
+function updateMultiSelectUI(){
+  const listEl = document.getElementById("list");
+  listEl.classList.toggle("select-mode", selectMode);
+  document.getElementById("multiBar").classList.toggle("show", selectMode);
+  document.getElementById("cancelSelectBtn").classList.toggle("show", selectMode);
+  document.getElementById("selectedCountLabel").textContent = selectedSongIds.size + "টি";
+  document.getElementById("holdHint").style.display = selectMode ? "none" : "flex";
+
+  const visible = getVisibleListItems();
+  const allSelected = visible.length > 0 && visible.every(x=>selectedSongIds.has(x.id));
+  document.getElementById("multiSelectAllText").textContent = allSelected ? "Deselect All" : "Select All";
+
+  listEl.querySelectorAll(".item").forEach(el=>{
+    const id = Number(el.dataset.id);
+    const isSel = selectedSongIds.has(id);
+    el.classList.toggle("selected", isSel);
+    const chk = el.querySelector(".select-circle");
+    if(chk) chk.textContent = isSel ? "✓" : "";
+  });
+}
+
+function exitSelectMode(){
+  selectMode = false;
+  selectedSongIds.clear();
+  updateMultiSelectUI();
+}
+
+function toggleSelectAllSongs(){
+  const visible = getVisibleListItems();
+  if(!visible.length) return;
+  const allSelected = visible.every(x=>selectedSongIds.has(x.id));
+  if(allSelected){
+    selectedSongIds.clear();
+  } else {
+    visible.forEach(x=>selectedSongIds.add(x.id));
+  }
+  updateMultiSelectUI();
+}
+
+/* Render Main List */
+function render(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  document.getElementById("clearSearch").classList.toggle("show", q.length > 0);
+
+  const items = getVisibleListItems();
+  document.getElementById("listTitle").textContent =
+    activeTab === "saved" ? "প্রিয় গজল" : "সব গজল";
+  document.getElementById("count").textContent = items.length + "টি";
+
+  const listEl = document.getElementById("list");
+  if(!items.length){
+    const msg = activeTab === "saved"
+      ? "এখনো কোনো গজল প্রিয় তালিকায় রাখা হয়নি।<br>পছন্দের গজলের ♡ বাটনে ট্যাপ করুন।"
+      : "কোনো গজল পাওয়া যায়নি।<br>অন্য শব্দ দিয়ে খুঁজে দেখুন।";
+    listEl.innerHTML = `<div class="empty"><div class="empty-icon">☪</div>${msg}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(x=>{
+    const isSaved = saved.includes(x.id);
+    const isSel = selectedSongIds.has(x.id);
+    const preview = getPreviewLine(x.lyrics);
+    const badgeClass = x.kind === "mine" ? "gold" : x.edited ? "edited" : "";
+    const badgeText = x.kind === "mine" ? "সংযোজিত" : x.edited ? "সম্পাদিত" : "সংগৃহীত";
+    return `
+      <article class="item ${isSel?"selected":""}" data-id="${x.id}">
+        <div class="select-circle" aria-hidden="true">${isSel?"✓":""}</div>
+        <div class="cover" aria-hidden="true">♪</div>
+        <div class="item-info">
+          <h3>${esc(x.title)}</h3>
+          <div class="snippet">${esc(preview)}</div>
+          <div class="meta-row">
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button class="icon-btn ${isSaved?"saved":""}" type="button" aria-label="প্রিয়" onclick="event.stopPropagation();toggleSave(${x.id})">${isSaved?"♥":"♡"}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll(".item").forEach(el=>{
+    bindCardPress(el, Number(el.dataset.id));
+  });
+  updateMultiSelectUI();
+}
+
+/* Playlists / Library Manager */
+function renderPlaylists(){
+  document.getElementById("playlistCount").textContent = playlists.length + "টি";
+  const home = document.getElementById("playlistHome");
+  const detail = document.getElementById("playlistDetail");
+
+  if(activePlaylistId){
+    const pl = playlists.find(p=>p.id === activePlaylistId);
+    if(!pl){
+      activePlaylistId = null;
+      renderPlaylists();
+      return;
+    }
+    home.style.display = "none";
+    detail.style.display = "block";
+    document.getElementById("plDetailTitle").textContent = pl.name;
+    const songs = pl.songIds.map(id=>allItems().find(s=>s.id===id)).filter(Boolean);
+    document.getElementById("plDetailCount").textContent = songs.length + "টি গজল";
+
+    const listEl = document.getElementById("playlistSongsList");
+    if(!songs.length){
+      listEl.innerHTML = `<div class="empty"><div class="empty-icon">📂</div>এই প্লেলিস্টে এখনো কোনো গজল নেই।<br><strong>সব গজল</strong> থেকে যেকোনো গজল চেপে ধরে <strong>Add To Playlist</strong> করুন।</div>`;
+      return;
+    }
+    listEl.innerHTML = songs.map(x=>`
+      <article class="item" onclick="openGojol(${x.id})">
+        <div class="cover" aria-hidden="true">♪</div>
+        <div class="item-info">
+          <h3>${esc(x.title)}</h3>
+          <div class="snippet">${esc(getPreviewLine(x.lyrics))}</div>
+        </div>
+        <button class="pl-small-btn danger" type="button" aria-label="প্লেলিস্ট থেকে সরান" onclick="event.stopPropagation();removeSongFromPlaylist('${pl.id}', ${x.id})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </article>
+    `).join("");
+    return;
+  }
+
+  home.style.display = "block";
+  detail.style.display = "none";
+  const listEl = document.getElementById("playlistList");
+  if(!playlists.length){
+    listEl.innerHTML = `<div class="empty"><div class="empty-icon">📁</div>এখনো কোনো প্লেলিস্ট বা ফোল্ডার তৈরি হয়নি।<br>উপরের <strong>নতুন প্লেলিস্ট</strong> বাটনে ট্যাপ করে শুরু করুন।</div>`;
+    return;
+  }
+  listEl.innerHTML = playlists.map(pl=>{
+    const validCount = pl.songIds.filter(id=>allItems().some(s=>s.id===id)).length;
+    return `
+      <article class="pl-card" onclick="openPlaylistDetail('${pl.id}')">
+        <div class="pl-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div class="pl-info">
+          <h3>${esc(pl.name)}</h3>
+          <div class="pl-sub">${validCount}টি গজল</div>
+        </div>
+        <div class="pl-actions">
+          <button class="pl-small-btn" type="button" aria-label="নাম পরিবর্তন" onclick="event.stopPropagation();openPlaylistNameModal('rename','${pl.id}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          </button>
+          <button class="pl-small-btn danger" type="button" aria-label="প্লেলিস্ট মুছুন" onclick="event.stopPropagation();deletePlaylist('${pl.id}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openPlaylistDetail(id){
+  activePlaylistId = id;
+  renderPlaylists();
+  animateElement(document.getElementById("playlistDetail"));
+}
+
+function closePlaylistDetail(){
+  activePlaylistId = null;
+  renderPlaylists();
+  animateElement(document.getElementById("playlistHome"));
+}
+
+function openRenameCurrentPlaylist(){
+  if(activePlaylistId) openPlaylistNameModal("rename", activePlaylistId);
+}
+
+function openPlaylistNameModal(mode, targetId){
+  plModalMode = mode;
+  plRenameTargetId = targetId || null;
+  const heading = document.getElementById("plModalHeading");
+  const sub = document.getElementById("plModalSub");
+  const input = document.getElementById("plNameInput");
+
+  if(mode === "rename"){
+    const pl = playlists.find(p=>p.id === targetId);
+    heading.textContent = "প্লেলিস্টের নাম পরিবর্তন";
+    sub.textContent = "ফোল্ডার বা প্লেলিস্টের জন্য নতুন নাম লিখুন।";
+    input.value = pl ? pl.name : "";
+  } else if(mode === "create-and-add"){
+    heading.textContent = "নতুন প্লেলিস্ট তৈরি করুন";
+    sub.textContent = `নাম দিলে সিলেক্ট করা ${selectedSongIds.size}টি গজল সরাসরি এতে যুক্ত হবে।`;
+    input.value = "";
+  } else {
+    heading.textContent = "নতুন প্লেলিস্ট তৈরি করুন";
+    sub.textContent = "আপনার পছন্দের গজলগুলো সাজিয়ে রাখার জন্য একটি ফোল্ডার বা প্লেলিস্টের নাম দিন।";
+    input.value = "";
+  }
+
+  document.getElementById("playlistNameModal").classList.add("show");
+  setTimeout(()=>input.focus(), 120);
+}
+
+function closePlaylistNameModal(){
+  document.getElementById("playlistNameModal").classList.remove("show");
+}
+
+function submitPlaylistName(){
+  const name = document.getElementById("plNameInput").value.trim();
+  if(!name){
+    showToast("প্লেলিস্টের একটি নাম লিখুন");
+    return;
+  }
+
+  if(plModalMode === "rename" && plRenameTargetId){
+    playlists = playlists.map(p=>p.id === plRenameTargetId ? {...p, name} : p);
+    safeSet("gb_playlists", playlists);
+    closePlaylistNameModal();
+    renderPlaylists();
+    showToast("নাম পরিবর্তন হয়েছে ✓");
+    return;
+  }
+
+  const newPl = { id: "pl_" + Date.now(), name, songIds: [] };
+  if(plModalMode === "create-and-add" && selectedSongIds.size > 0){
+    newPl.songIds = Array.from(selectedSongIds);
+    playlists.unshift(newPl);
+    safeSet("gb_playlists", playlists);
+    closePlaylistNameModal();
+    closeAddToPlaylistModal();
+    exitSelectMode();
+    showToast(`"${name}" প্লেলিস্টে গজল যোগ হয়েছে ✓`);
+    return;
+  }
+
+  playlists.unshift(newPl);
+  safeSet("gb_playlists", playlists);
+  closePlaylistNameModal();
+  renderPlaylists();
+  showToast(`"${name}" প্লেলিস্ট তৈরি হয়েছে ✓`);
+}
+
+function deletePlaylist(id){
+  playlists = playlists.filter(p=>p.id !== id);
+  safeSet("gb_playlists", playlists);
+  if(activePlaylistId === id) activePlaylistId = null;
+  renderPlaylists();
+  showToast("প্লেলিস্ট মুছে ফেলা হয়েছে");
+}
+
+function removeSongFromPlaylist(plId, songId){
+  playlists = playlists.map(p=>{
+    if(p.id !== plId) return p;
+    return {...p, songIds: p.songIds.filter(id=>id !== songId)};
+  });
+  safeSet("gb_playlists", playlists);
+  renderPlaylists();
+  showToast("প্লেলিস্ট থেকে সরানো হয়েছে");
+}
+
+/* Add To Playlist Bottom-Sheet */
+function openAddToPlaylistModal(){
+  if(selectedSongIds.size === 0) return;
+  document.getElementById("addToPlTitle").textContent = `${selectedSongIds.size}টি গজল কোন প্লেলিস্টে যোগ করবেন?`;
+  const container = document.getElementById("addToPlList");
+  if(!playlists.length){
+    container.innerHTML = `<div class="empty" style="padding:20px;margin-bottom:10px"><div class="empty-icon">📁</div>এখনো কোনো প্লেলিস্ট তৈরি করা হয়নি। নিচের বাটন থেকে নতুন প্লেলিস্ট তৈরি করুন।</div>`;
+  } else {
+    container.innerHTML = playlists.map(pl=>`
+      <button class="menu-row" type="button" onclick="addSelectedToPlaylist('${pl.id}')">
+        <span class="menu-row-icon pl" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </span>
+        <span class="menu-row-info">
+          <div class="menu-row-title">${esc(pl.name)}</div>
+          <div class="menu-row-sub">${pl.songIds.length}টি গজল রয়েছে</div>
+        </span>
+        <span class="menu-row-badge green">+ যোগ</span>
+      </button>
+    `).join("");
+  }
+  document.getElementById("addToPlModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAddToPlaylistModal(){
+  document.getElementById("addToPlModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function addSelectedToPlaylist(plId){
+  const pl = playlists.find(p=>p.id === plId);
+  if(!pl) return;
+  const merged = new Set([...pl.songIds, ...Array.from(selectedSongIds)]);
+  pl.songIds = Array.from(merged);
+  safeSet("gb_playlists", playlists);
+  closeAddToPlaylistModal();
+  exitSelectMode();
+  showToast(`"${pl.name}" প্লেলিস্টে যোগ হয়েছে ✓`);
+}
+
+// Report Admin Popup Modal
+function openReportModal(){
+  const count = selectedSongIds.size;
+  document.getElementById("reportText").innerHTML =
+    `সিলেক্ট করা ${count}টি গজলে ভুল বা সমস্যা থাকলে অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।<span class="warn-sub-bn">If you have any reports, please contact the admin.</span>`;
+  document.getElementById("reportModal").classList.add("show");
+}
+
+function openCurrentReportModal(){
+  if(!current) return;
+  document.getElementById("reportText").innerHTML =
+    `"${esc(current.title)}" গজলে কোনো ভুল বা সমস্যা থাকলে অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।<span class="warn-sub-bn">If you have any reports, please contact the admin.</span>`;
+  document.getElementById("reportModal").classList.add("show");
+}
+
+function closeReportModal(){
+  document.getElementById("reportModal").classList.remove("show");
+}
+
+/* Lyrics Reader Modal & Inline Editor (Admin Only) */
+function updateModalFavBtn(){
+  if(!current) return;
+  const isSaved = saved.includes(current.id);
+  const btn = document.getElementById("modalFavBtn");
+  btn.innerHTML = isSaved
+    ? `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>প্রিয়</span>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>প্রিয়</span>`;
+  btn.classList.toggle("fav-active", isSaved);
+}
+
+function openGojol(id){
+  current = allItems().find(x=>x.id === id);
+  if(!current) return;
+  setEditMode(false);
+  updateModalFavBtn();
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+  document.getElementById("sheetBody").scrollTop = 0;
+}
+
+function setEditAlign(align){
+  editAlign = align === "center" ? "center" : "left";
+  document.getElementById("alignLeftBtn").classList.toggle("active", editAlign === "left");
+  document.getElementById("alignCenterBtn").classList.toggle("active", editAlign === "center");
+  document.getElementById("editLyrics").classList.toggle("align-center", editAlign === "center");
+}
+
+function setEditMode(enable){
+  if(enable && !isAdmin){
+    showToast("শুধুমাত্র অ্যাডমিন এডিট করতে পারবেন");
+    return;
+  }
+  isEditing = Boolean(enable);
+  const lyricsEl = document.getElementById("modalLyrics");
+  const editForm = document.getElementById("editForm");
+  const viewActions = document.getElementById("sheetActionsView");
+  const editActions = document.getElementById("sheetActionsEdit");
+
+  if(isEditing && current){
+    document.getElementById("modalMeta").textContent = "সম্পাদনা মোড";
+    document.getElementById("editTitle").value = current.title;
+    const editLyricsEl = document.getElementById("editLyrics");
+    editLyricsEl.value = current.lyrics;
+    editLyricsEl.style.fontSize = fontSize + "px";
+    setEditAlign(current.align || "left");
+
+    const canReset = current.kind === "sample" && Boolean(edits[String(current.id)]);
+    document.getElementById("resetOrigBtn").classList.toggle("show", canReset);
+
+    lyricsEl.style.display = "none";
+    editForm.classList.add("show");
+    viewActions.style.display = "none";
+    editActions.style.display = "grid";
+    setTimeout(()=>editLyricsEl.focus(), 100);
+  } else {
+    if(current){
+      document.getElementById("modalTitle").textContent = current.title;
+      document.getElementById("modalMeta").textContent =
+        current.kind === "mine" ? "সংযোজিত গজল" : current.edited ? "সম্পাদিত গজল" : "গজলের লিরিক্স";
+      lyricsEl.textContent = current.lyrics;
+      lyricsEl.style.fontSize = fontSize + "px";
+      lyricsEl.classList.toggle("align-center", current.align === "center");
+    }
+    lyricsEl.style.display = "block";
+    editForm.classList.remove("show");
+    viewActions.style.display = "grid";
+    editActions.style.display = "none";
+  }
+}
+
+function saveEditedGojol(){
+  if(!current || !isAdmin) return;
+  const newTitle = document.getElementById("editTitle").value.trim();
+  const newLyrics = document.getElementById("editLyrics").value.trim();
+  if(!newTitle || !newLyrics){
+    showToast("গজলের নাম ও লিরিক্স—দুটিই লিখুন");
+    return;
+  }
+  if(window.fbReady && window.fbDb && window.fbFns){
+    window.fbFns.setDoc(
+      window.fbFns.doc(window.fbDb, "gojols", String(current.id)),
+      { id: current.id, title: newTitle, lyrics: newLyrics, align: editAlign, kind: current.kind || "sample", edited: true, updatedAt: Date.now() },
+      { merge: true }
+    ).then(()=>{
+      current = { ...current, title: newTitle, lyrics: newLyrics, align: editAlign, edited: true };
+      setEditMode(false);
+      render();
+      showToast("ক্লাউডে সংরক্ষণ হয়েছে ✓");
+    }).catch(()=>showToast("সংরক্ষণ করতে সমস্যা হয়েছে"));
+    return;
+  }
+  if(current.kind === "mine"){
+    mine = mine.map(x=>x.id === current.id ? {...x, title:newTitle, lyrics:newLyrics, align:editAlign} : x);
+    safeSet("gb_mine", mine);
+  } else {
+    edits[String(current.id)] = { title:newTitle, lyrics:newLyrics, align:editAlign };
+    safeSet("gb_edits", edits);
+  }
+  current = allItems().find(x=>x.id === current.id);
+  setEditMode(false);
+  render();
+  showToast("পরিবর্তন সংরক্ষণ হয়েছে ✓");
+}
+
+function resetToOriginalLyrics(){
+  if(!current || current.kind !== "sample" || !isAdmin) return;
+  delete edits[String(current.id)];
+  safeSet("gb_edits", edits);
+  current = allItems().find(x=>x.id === current.id);
+  setEditMode(false);
+  render();
+  showToast("মূল লিরিক্স ফিরিয়ে আনা হয়েছে ✓");
+}
+
+function closeModal(){
+  setEditMode(false);
+  document.getElementById("modal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function changeFontSize(delta){
+  fontSize = Math.min(28, Math.max(14, fontSize + delta));
+  document.getElementById("modalLyrics").style.fontSize = fontSize + "px";
+  document.getElementById("editLyrics").style.fontSize = fontSize + "px";
+}
+
+function toggleSave(id){
+  const adding = !saved.includes(id);
+  saved = adding ? [...saved, id] : saved.filter(x=>x !== id);
+  safeSet("gb_saved", saved);
+  render();
+  if(current && current.id === id) updateModalFavBtn();
+  showToast(adding ? "প্রিয় তালিকায় রাখা হয়েছে ♥" : "প্রিয় তালিকা থেকে সরানো হয়েছে");
+}
+
+function toggleCurrentFav(){
+  if(current) toggleSave(current.id);
+}
+
+function copyLyrics(){
+  if(!current) return;
+  const text = current.title + "\n\n" + current.lyrics;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>showToast("লিরিক্স কপি হয়েছে ✓"))
+      .catch(()=>fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+    document.execCommand("copy");
+    showToast("লিরিক্স কপি হয়েছে ✓");
+  }catch(e){
+    showToast("কপি করা যায়নি");
+  }
+  document.body.removeChild(ta);
+}
+
+function shareLyrics(){
+  if(!current) return;
+  const text = current.title + "\n\n" + current.lyrics;
+  if(navigator.share){
+    navigator.share({title:current.title, text}).catch(()=>{});
+  } else {
+    copyLyrics();
+  }
+}
+
+function addGojol(){
+  if(!isAdmin){
+    showToast("শুধুমাত্র অ্যাডমিন গজল যোগ করতে পারবেন");
+    return;
+  }
+  const titleEl = document.getElementById("newTitle");
+  const lyricsEl = document.getElementById("newLyrics");
+  const title = titleEl.value.trim();
+  const lyrics = lyricsEl.value.trim();
+  if(!title || !lyrics){
+    showToast("গজলের নাম ও লিরিক্স—দুটিই লিখুন");
+    return;
+  }
+  const newId = Date.now();
+  if(window.fbReady && window.fbDb && window.fbFns){
+    window.fbFns.setDoc(
+      window.fbFns.doc(window.fbDb, "gojols", String(newId)),
+      { id: newId, title, lyrics, align: "left", kind: "mine", updatedAt: Date.now() }
+    ).then(()=>{
+      titleEl.value = "";
+      lyricsEl.value = "";
+      showToast("নতুন গজল ক্লাউডে যোগ হয়েছে ✓");
+      setTab("all");
+    }).catch(()=>showToast("আপলোড করতে সমস্যা হয়েছে"));
+    return;
+  }
+  mine.push({id:newId, title, lyrics, kind:"mine"});
+  safeSet("gb_mine", mine);
+  titleEl.value = "";
+  lyricsEl.value = "";
+  showToast("নতুন গজল যোগ হয়েছে ✓");
+  setTab("all");
+}
+
+/* Trash Box Logic (Admin Only) */
+function updateTrashBadges(){
+  const n = trash.length;
+  const menuBadge = document.getElementById("menuBadge");
+  menuBadge.textContent = n > 99 ? "99+" : String(n);
+  menuBadge.classList.toggle("show", n > 0 && isAdmin);
+  document.getElementById("menuTrashCount").textContent = n + "টি";
+  document.getElementById("trashCountPill").textContent = n + "টি";
+}
+
+function openMenuModal(){
+  syncAdminUI();
+  document.getElementById("menuModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMenuModal(){
+  document.getElementById("menuModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function openTrashView(){
+  if(!isAdmin) return;
+  closeMenuModal();
+  exitSelectMode();
+  selectedTrashIds.clear();
+  document.getElementById("homeHeader").style.display = "none";
+  document.getElementById("homeMain").style.display = "none";
+  document.getElementById("bottomNav").style.display = "none";
+  document.getElementById("trashView").classList.add("show");
+  renderTrash();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function closeTrashView(){
+  document.getElementById("trashView").classList.remove("show");
+  document.getElementById("homeHeader").style.display = "";
+  document.getElementById("homeMain").style.display = "";
+  document.getElementById("bottomNav").style.display = "";
+  selectedTrashIds.clear();
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function formatTrashDate(ts){
+  if(!ts) return "";
+  try{
+    return new Date(ts).toLocaleDateString("bn-BD",{day:"numeric",month:"short"});
+  }catch(e){
+    return new Date(ts).toLocaleDateString();
+  }
+}
+
+function renderTrash(){
+  updateTrashBadges();
+  const listEl = document.getElementById("trashList");
+  const bottomBar = document.getElementById("trashBottomBar");
+  const bulkActions = document.getElementById("trashBulkActions");
+  const selectAllLabel = document.getElementById("selectAllLabel");
+  const permLabel = document.getElementById("permDeleteAllLabel");
+  const restoreLabel = document.getElementById("restoreAllLabel");
+
+  const validIds = new Set(trash.map(x=>x.id));
+  selectedTrashIds.forEach(id=>{ if(!validIds.has(id)) selectedTrashIds.delete(id); });
+
+  if(!trash.length){
+    listEl.innerHTML = `<div class="empty"><div class="empty-icon">🗑</div><strong>Trash Box খালি</strong><br>আপনি এখনো কোনো গজল মুছে ফেলেননি।</div>`;
+    bottomBar.classList.remove("show");
+    bulkActions.classList.remove("show");
+    return;
+  }
+
+  bottomBar.classList.add("show");
+  const selCount = selectedTrashIds.size;
+  const allSelected = selCount === trash.length;
+  selectAllLabel.textContent = allSelected
+    ? `Deselect All (${selCount})`
+    : selCount > 0 ? `Select All (${selCount}/${trash.length})` : "Select All";
+
+  if(selCount > 0){
+    bulkActions.classList.add("show");
+    permLabel.textContent = allSelected ? "Permanently Delete All" : `Permanently Delete (${selCount})`;
+    restoreLabel.textContent = allSelected ? "Restore All" : `Restore (${selCount})`;
+  } else {
+    bulkActions.classList.remove("show");
+  }
+
+  listEl.innerHTML = trash.map(x=>{
+    const isSel = selectedTrashIds.has(x.id);
+    const dStr = formatTrashDate(x.deletedAt);
+    return `
+      <article class="trash-item ${isSel?"selected":""}" onclick="toggleTrashSelect(${x.id})">
+        <div class="trash-check" aria-hidden="true">${isSel?"✓":""}</div>
+        <div class="trash-cover" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+        </div>
+        <div class="item-info">
+          <h3>${esc(x.title)}</h3>
+          <div class="snippet">${esc(getPreviewLine(x.lyrics))}</div>
+          <div class="meta-row">
+            <span class="badge ${x.kind==="mine"?"gold":""}">${x.kind==="mine"?"সংযোজিত":"সংগৃহীত"}</span>
+            ${dStr?`<span class="trash-date">${esc(dStr)}</span>`:""}
+          </div>
+        </div>
+        <div class="item-actions">
+          <button class="trash-quick-btn restore" type="button" onclick="event.stopPropagation();askTrashAction('restore', [${x.id}])" aria-label="পুনরুদ্ধার">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          </button>
+          <button class="trash-quick-btn perm-del" type="button" onclick="event.stopPropagation();askTrashAction('delete', [${x.id}])" aria-label="স্থায়ীভাবে মুছুন">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function toggleTrashSelect(id){
+  if(selectedTrashIds.has(id)) selectedTrashIds.delete(id);
+  else selectedTrashIds.add(id);
+  renderTrash();
+}
+
+function toggleSelectAllTrash(){
+  if(selectedTrashIds.size === trash.length) selectedTrashIds.clear();
+  else selectedTrashIds = new Set(trash.map(x=>x.id));
+  renderTrash();
+}
+
+function askDelete(id){
+  if(!isAdmin) return;
+  const target = allItems().find(x=>x.id === id);
+  if(!target) return;
+  deleteTargetId = [id];
+  document.getElementById("confirmText").textContent =
+    `"${target.title}" গজলটি Trash Box-এ চলে যাবে। পরে সেখান থেকে পুনরুদ্ধার করতে পারবেন।`;
+  document.getElementById("confirmModal").classList.add("show");
+}
+
+function askDeleteSelected(){
+  if(!isAdmin || selectedSongIds.size === 0) return;
+  const ids = Array.from(selectedSongIds);
+  deleteTargetId = ids;
+  document.getElementById("confirmText").textContent =
+    ids.length === 1
+      ? `"${(allItems().find(x=>x.id===ids[0])||{}).title||""}" গজলটি Trash Box-এ চলে যাবে। পরে সেখান থেকে পুনরুদ্ধার করতে পারবেন।`
+      : `সিলেক্ট করা ${ids.length}টি গজল Trash Box-এ চলে যাবে। পরে সেখান থেকে পুনরুদ্ধার করতে পারবেন।`;
+  document.getElementById("confirmModal").classList.add("show");
+}
+
+function askDeleteCurrent(){
+  if(current && isAdmin) askDelete(current.id);
+}
+
+function closeConfirm(){
+  deleteTargetId = null;
+  document.getElementById("confirmModal").classList.remove("show");
+}
+
+function confirmDelete(){
+  if(!deleteTargetId || !isAdmin) return;
+  const ids = Array.isArray(deleteTargetId) ? deleteTargetId : [deleteTargetId];
+  let wasOpen = false;
+
+  ids.forEach(id=>{
+    const target = allItems().find(x=>x.id === id);
+    if(target){
+      const wasSaved = saved.includes(id);
+      if(!trash.some(t=>t.id === id)){
+        trash.unshift({
+          id:target.id,
+          title:target.title,
+          lyrics:target.lyrics,
+          align:target.align || "left",
+          kind:target.kind,
+          wasSaved,
+          deletedAt:Date.now()
+        });
+      }
+      if(target.kind === "sample"){
+        if(!deletedIds.includes(id)){
+          deletedIds = [...deletedIds, id];
+        }
+      } else {
+        mine = mine.filter(x=>x.id !== id);
+      }
+    }
+    saved = saved.filter(x=>x !== id);
+    if(current && current.id === id) wasOpen = true;
+  });
+
+  safeSet("gb_trash", trash);
+  safeSet("gb_deleted", deletedIds);
+  safeSet("gb_mine", mine);
+  safeSet("gb_saved", saved);
+
+  closeConfirm();
+  if(selectMode) exitSelectMode();
+  if(wasOpen){
+    current = null;
+    closeModal();
+  }
+  render();
+  updateTrashBadges();
+  showToast(ids.length > 1 ? `${ids.length}টি গজল ট্র্যাশ বক্সে পাঠানো হয়েছে ✓` : "ট্র্যাশ বক্সে পাঠানো হয়েছে ✓");
+}
+
+function askDeleteCurrent(){
+  if(current && isAdmin) askDelete(current.id);
+}
+
+function closeConfirm(){
+  deleteTargetId = null;
+  document.getElementById("confirmModal").classList.remove("show");
+}
+
+function confirmDelete(){
+  if(deleteTargetId === null || !isAdmin) return;
+  const id = deleteTargetId;
+  const target = allItems().find(x=>x.id === id);
+  if(target){
+    const wasSaved = saved.includes(id);
+    if(!trash.some(t=>t.id === id)){
+      trash.unshift({
+        id:target.id,
+        title:target.title,
+        lyrics:target.lyrics,
+        align:target.align || "left",
+        kind:target.kind,
+        wasSaved,
+        deletedAt:Date.now()
+      });
+      safeSet("gb_trash", trash);
+    }
+    if(target.kind === "sample"){
+      if(!deletedIds.includes(id)){
+        deletedIds = [...deletedIds, id];
+        safeSet("gb_deleted", deletedIds);
+      }
+    } else {
+      mine = mine.filter(x=>x.id !== id);
+      safeSet("gb_mine", mine);
+    }
+  }
+  saved = saved.filter(x=>x !== id);
+  safeSet("gb_saved", saved);
+  const wasOpen = current && current.id === id;
+  closeConfirm();
+  if(wasOpen){
+    current = null;
+    closeModal();
+  }
+  render();
+  updateTrashBadges();
+  showToast("ট্র্যাশ বক্সে পাঠানো হয়েছে ✓");
+}
+
+function askTrashAction(type, explicitIds){
+  const ids = explicitIds || Array.from(selectedTrashIds);
+  if(!ids.length) return;
+  pendingTrashAction = {type, ids};
+  const box = document.getElementById("trashWarningBox");
+  const icon = document.getElementById("trashWarningIcon");
+  const title = document.getElementById("trashWarningTitle");
+  const text = document.getElementById("trashWarningText");
+  const btn = document.getElementById("trashWarningConfirmBtn");
+  const isAll = ids.length === trash.length && ids.length > 1;
+
+  if(type === "delete"){
+    box.className = "confirm-box warn-danger";
+    icon.className = "warn-icon-badge danger";
+    icon.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+    title.textContent = isAll ? "Warning: Permanently Delete All?" : `Permanently Delete ${ids.length} Gojol(s)?`;
+    text.innerHTML = `This will permanently delete the selected gojol(s) from Trash Box.<span class="warn-sub-bn">স্থায়ীভাবে মুছে ফেললে আর ফিরিয়ে আনা যাবে না।</span>`;
+    btn.className = "btn-danger";
+    btn.textContent = isAll ? "Delete All" : "Delete Forever";
+  } else {
+    box.className = "confirm-box warn-restore";
+    icon.className = "warn-icon-badge restore";
+    icon.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+    title.textContent = isAll ? "Restore All Gojols?" : `Restore ${ids.length} Gojol(s)?`;
+    text.innerHTML = `Are you sure you want to restore the selected gojol(s) back to your collection?<span class="warn-sub-bn">সব গজল আবার মূল তালিকায় ফিরে যাবে।</span>`;
+    btn.className = "btn-restore";
+    btn.textContent = isAll ? "Restore All" : "Restore";
+  }
+  document.getElementById("trashWarningModal").classList.add("show");
+}
+
+function closeTrashWarning(){
+  pendingTrashAction = null;
+  document.getElementById("trashWarningModal").classList.remove("show");
+}
+
+function confirmTrashWarning(){
+  if(!pendingTrashAction) return;
+  const {type, ids} = pendingTrashAction;
+  const idSet = new Set(ids);
+
+  if(type === "delete"){
+    trash = trash.filter(x=>!idSet.has(x.id));
+    safeSet("gb_trash", trash);
+    mine = mine.filter(x=>!idSet.has(x.id));
+    safeSet("gb_mine", mine);
+    showToast("স্থায়ীভাবে মুছে ফেলা হয়েছে");
+  } else {
+    trash.filter(x=>idSet.has(x.id)).forEach(item=>{
+      if(item.kind === "sample"){
+        deletedIds = deletedIds.filter(did=>did !== item.id);
+      } else if(!mine.some(m=>m.id === item.id)){
+        mine.push({id:item.id, title:item.title, lyrics:item.lyrics, align:item.align||"left", kind:"mine"});
+      }
+      if(item.wasSaved && !saved.includes(item.id)) saved.push(item.id);
+    });
+    trash = trash.filter(x=>!idSet.has(x.id));
+    safeSet("gb_deleted", deletedIds);
+    safeSet("gb_mine", mine);
+    safeSet("gb_saved", saved);
+    safeSet("gb_trash", trash);
+    showToast("গজল পুনরুদ্ধার করা হয়েছে ✓");
+  }
+
+  ids.forEach(id=>selectedTrashIds.delete(id));
+  closeTrashWarning();
+  renderTrash();
+}
+
+/* Global Listeners */
+document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.addEventListener("click", ()=>setTab(btn.dataset.tab));
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("clearSearch").addEventListener("click", ()=>{
+  const s = document.getElementById("search");
+  s.value = "";
+  s.focus();
+  render();
+});
+
+document.getElementById("plNameInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter") submitPlaylistName();
+});
+document.getElementById("adminPassInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter") submitAdminLogin();
+});
+
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){
+    if(document.getElementById("adminLoginModal").classList.contains("show")) closeAdminLoginModal();
+    else if(document.getElementById("playlistNameModal").classList.contains("show")) closePlaylistNameModal();
+    else if(document.getElementById("reportModal").classList.contains("show")) closeReportModal();
+    else if(document.getElementById("addToPlModal").classList.contains("show")) closeAddToPlaylistModal();
+    else if(document.getElementById("trashWarningModal").classList.contains("show")) closeTrashWarning();
+    else if(document.getElementById("confirmModal").classList.contains("show")) closeConfirm();
+    else if(document.getElementById("menuModal").classList.contains("show")) closeMenuModal();
+    else if(isEditing) setEditMode(false);
+    else if(selectMode) exitSelectMode();
+    else closeModal();
+  }
+});
+
+syncAdminUI();
+render();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.fbAuth = auth;
+window.fbDb = db;
+window.fbFns = { signInWithEmailAndPassword, signOut, doc, setDoc, deleteDoc };
+window.fbReady = true;
+
+onAuthStateChanged(auth, (user)=>{
+  const ok = !!user && user.uid === ADMIN_UID;
+  isAdmin = ok;
+  safeSet("gb_is_admin", ok);
+  syncAdminUI();
+  render();
+});
+
+onSnapshot(collection(db, "gojols"), (snap)=>{
+  if(!snap.empty){
+    window.cloudItems = snap.docs.map(d=>d.data()).sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));
+    render();
+  }
+}, ()=>{});
+</script>
+</body>
+</html>
