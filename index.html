@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="গজল ভুবন (Gojol Bhubon) — বাংলা ইসলামিক গজল ও ভিডিও লাইব্রেরি, রিয়েল-টাইম Firebase ক্লাউড সিঙ্ক।" />
+  <title>গজল ভুবন | Gojol Bhubon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23047857'/%3E%3Cstop offset='100%25' stop-color='%23064e3b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23fbbf24'/%3E%3Cpath d='M44 19l2 4.5 4.8.5-3.6 3.2 1 4.8-4.2-2.5-4.2 2.5 1-4.8-3.6-3.2 4.8-.5z' fill='%23fde68a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f3f7f5;
+      --bg-elevated: #ffffff;
+      --bg-soft: #e7f0ec;
+      --bg-card-hover: #f0f9f5;
+      --text: #0f241c;
+      --text-muted: #4b655c;
+      --text-faint: #758e85;
+      --border: #d5e2dc;
+      --primary: #065f46;
+      --primary-mid: #047857;
+      --primary-light: #10b981;
+      --primary-soft: rgba(6, 95, 70, 0.1);
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 2px 8px rgba(6, 40, 29, 0.06);
+      --shadow-md: 0 8px 24px rgba(6, 40, 29, 0.11);
+      --shadow-lg: 0 18px 44px rgba(6, 40, 29, 0.22);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --header-h: 62px;
+      --nav-h: 68px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-ui: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      --font-lyrics: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #08110e;
+      --bg-elevated: #0f1d18;
+      --bg-soft: #152822;
+      --bg-card-hover: #172e26;
+      --text: #e9f4ef;
+      --text-muted: #9eb7ad;
+      --text-faint: #6f8a80;
+      --border: #1e372e;
+      --primary: #10b981;
+      --primary-mid: #34d399;
+      --primary-light: #6ee7b7;
+      --primary-soft: rgba(16, 185, 129, 0.15);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      min-height: 100%;
+      overflow-x: hidden;
+      transition: background 0.28s var(--ease), color 0.28s var(--ease);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      background: var(--bg);
+      padding-top: calc(var(--header-h) + var(--safe-top));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 20px);
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      height: calc(var(--header-h) + var(--safe-top));
+      padding: var(--safe-top) 14px 0;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 65%, #047857 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      box-shadow: 0 3px 16px rgba(4, 47, 36, 0.28);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: linear-gradient(135deg, #06281e 0%, #0b3b2d 70%, #0d4a38 100%);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.95;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    .sync-dot.syncing { background: #fbbf24; }
+    .sync-dot.error { background: #f87171; animation: none; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      transition: background 0.18s var(--ease), transform 0.14s var(--ease);
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .topbar .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .admin-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #064e3b;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    /* Dropdown 3-dot Menu */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+    }
+
+    .menu-backdrop.open { display: block; }
+
+    .dropdown-menu {
+      position: fixed;
+      top: calc(var(--header-h) + var(--safe-top) - 6px);
+      right: max(12px, calc(50% - 328px));
+      min-width: 228px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      z-index: 61;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .dropdown-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .menu-item {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.16s ease;
+    }
+
+    .menu-item:hover, .menu-item:active { background: var(--bg-soft); }
+    .menu-item.danger { color: var(--danger); }
+    .menu-item .badge-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 4px;
+    }
+
+    /* Multi-select bar */
+    .selection-bar {
+      position: fixed;
+      top: calc(var(--header-h) + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -120%);
+      width: 100%;
+      max-width: 680px;
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 39;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.24s var(--ease);
+    }
+
+    .selection-bar.open { transform: translate(-50%, 0); }
+
+    .selection-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sel-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sel-btn.danger { background: #b91c1c; }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 14px 14px 20px;
+      animation: viewEnter 0.28s var(--ease);
+    }
+
+    .view.active { display: block; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cloud Sync Status Banner */
+    .cloud-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .cloud-banner strong { color: var(--primary); font-weight: 700; }
+    .cloud-banner.error {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.28);
+      color: var(--danger);
+    }
+
+    .cloud-banner.error strong { color: var(--danger); }
+
+    /* Search box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 42px 0 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-faint);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show { display: inline-flex; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s var(--ease), opacity 0.18s, background 0.18s;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    html[data-theme="dark"] .btn-primary { background: #059669; }
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* Admin Action Strip */
+    .admin-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Song Card */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .song-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.16s var(--ease), border-color 0.18s, background 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .song-card:active { transform: scale(0.985); }
+    .song-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .song-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .song-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .song-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.28;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .song-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .select-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      color: #fff;
+    }
+
+    .selecting .select-check { display: inline-flex; }
+    .selected .select-check {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .card-arrow { color: var(--text-faint); flex-shrink: 0; }
+    .selecting .card-arrow { display: none; }
+
+    /* Selective Tabs (Library & Trash) */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .seg-tabs.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-tab {
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s var(--ease), color 0.2s, box-shadow 0.2s;
+    }
+
+    .seg-tab.active {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Playlist Card */
+    .playlist-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .playlist-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+
+    .folder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Video Card */
+    .video-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-card.selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play-overlay {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(6, 95, 70, 0.88);
+      border: 2px solid #fbbf24;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-info {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Trash Card */
+    .trash-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trash-card.selected { border-color: var(--danger); background: var(--danger-soft); }
+
+    .trash-type-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .trash-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* About Card */
+    .about-hero {
+      background: linear-gradient(145deg, #064e3b 0%, #065f46 55%, #047857 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .about-hero h2 { margin: 12px 0 4px; font-size: 1.45rem; }
+    .about-hero p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+    .version-chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--primary); }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+      gap: 10px;
+    }
+
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row span:first-child { color: var(--text-muted); }
+
+    .wa-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 13px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 { margin: 10px 0 6px; color: var(--text); font-size: 1rem; }
+    .empty-state p { margin: 0; font-size: 0.86rem; line-height: 1.5; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 40;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-faint);
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--gold-bright);
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 322px));
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 38;
+      transition: transform 0.16s var(--ease);
+    }
+
+    .fab.show { display: flex; }
+    .fab:active { transform: scale(0.92); }
+
+    /* Modals & Slide Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 16, 11, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+    }
+
+    .modal-backdrop.center { align-items: center; padding: 18px; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92dvh;
+      background: var(--bg-elevated);
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(36px);
+      transition: transform 0.28s var(--ease);
+      overflow: hidden;
+    }
+
+    .modal-backdrop.center .modal-sheet {
+      max-width: 440px;
+      border-radius: 20px;
+      transform: translateY(18px) scale(0.96);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-full {
+      height: 94dvh;
+      max-height: 94dvh;
+    }
+
+    .modal-head {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    /* Reader View */
+    .reader-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .font-popover {
+      display: none;
+      padding: 10px 14px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .font-popover.open { display: flex; }
+
+    .reader-album {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .reader-meta {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .reader-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--primary);
+    }
+
+    .reader-artist {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lyrics-display {
+      font-family: var(--font-lyrics);
+      font-size: 18px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .rte-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      background: var(--bg-soft);
+    }
+
+    .rte-btn {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .rte-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .rte-editor {
+      min-height: 190px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 12px 12px;
+      background: var(--bg);
+      font-family: var(--font-lyrics);
+      font-size: 16px;
+      line-height: 1.85;
+      outline: none;
+      white-space: pre-wrap;
+    }
+
+    .rte-editor:focus {
+      border-color: var(--primary-light);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Playlist Song Picker */
+    .pick-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pick-row:last-child { border-bottom: none; }
+    .pick-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f241c;
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.22s var(--ease);
+      text-align: center;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #173329;
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    .video-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 14px;
+      background: #000;
+    }
+
+    .icon-danger-pill {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .icon-soft-pill {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#022c22" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#brandGrad)" stroke="#fbbf24" stroke-width="2" />
+          <path d="M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z" fill="#fbbf24" />
+          <path d="M44 19l2 4.5 4.8.5-3.6 3.2 1 4.8-4.2-2.5-4.2 2.5 1-4.8-3.6-3.2 4.8-.5z" fill="#fef3c7" />
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">
+            গজল ভুবন
+            <span id="adminBadge" class="admin-badge hidden">Admin</span>
+          </div>
+          <div class="brand-sub">
+            <span id="syncDot" class="sync-dot syncing"></span>
+            <span id="syncStatusText">Firebase ক্লাউডে সংযুক্ত হচ্ছে...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeQuickBtn" class="icon-btn" aria-label="থিম পরিবর্তন" title="থিম পরিবর্তন">
+          <svg id="themeIconMoon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" class="hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button id="menuBtn" class="icon-btn" aria-label="মেনু">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MULTI-SELECTION BAR (ADMIN) -->
+    <div id="selectionBar" class="selection-bar">
+      <div id="selectionCount" style="font-weight:700;font-size:0.9rem;">0 টি নির্বাচিত</div>
+      <div class="selection-bar-actions">
+        <button id="selAddPlaylistBtn" class="sel-btn hidden">+ প্লেলিস্ট</button>
+        <button id="selRestoreBtn" class="sel-btn hidden">পুনরুদ্ধার</button>
+        <button id="selDeleteBtn" class="sel-btn danger">মুছুন</button>
+        <button id="selCancelBtn" class="sel-btn">বাতিল</button>
+      </div>
+    </div>
+
+    <!-- 3-DOT MENU -->
+    <div id="menuBackdrop" class="menu-backdrop"></div>
+    <nav id="dropdownMenu" class="dropdown-menu" aria-label="প্রধান মেনু">
+      <button id="menuDarkMode" class="menu-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="menuDarkModeLabel">ডার্ক মোড চালু করুন</span>
+      </button>
+      <button id="menuTrashBtn" class="menu-item hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        <span>ট্র্যাশ বক্স (Cloud)</span>
+        <span id="trashMenuCount" class="badge-count">0</span>
+      </button>
+      <button id="menuImportBtn" class="menu-item hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>JSON গজল ইমপোর্ট</span>
+      </button>
+      <div class="menu-divider"></div>
+      <button id="menuAboutBtn" class="menu-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>অ্যাপ সম্পর্কে</span>
+      </button>
+      <a class="menu-item" href="https://wa.me/8801728384587" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>রিপোর্ট / ফিচার রিকোয়েস্ট</span>
+      </a>
+      <div class="menu-divider"></div>
+      <button id="menuAuthBtn" class="menu-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="menuAuthLabel">অ্যাডমিন লগইন</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active">
+        <div id="cloudBanner" class="cloud-banner">
+          <span><strong>ক্লাউড সিঙ্ক সক্রিয়:</strong> গজল, লাইব্রেরি ও ট্র্যাশ Firebase Firestore-এ সংরক্ষিত (লোকাল স্টোরেজ নয়)।</span>
+        </div>
+
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="গজল, শিল্পী বা লিরিক্স খুঁজুন..." autocomplete="off" />
+          <button id="searchClearBtn" class="search-clear" aria-label="খোঁজ মুছুন">✕</button>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title">
+            সকল গজল
+            <span id="homeSongCount" class="pill-count">0</span>
+          </div>
+          <div id="homeAdminHint" class="hidden" style="font-size:0.75rem;color:var(--text-faint);">দীর্ঘ চাপ দিয়ে সিলেক্ট করুন</div>
+        </div>
+
+        <div id="homeSongsList" class="card-list">
+          <div class="empty-state">
+            <div class="spinner"></div>
+            <p>Firebase থেকে গজল লোড হচ্ছে...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY VIEW -->
+      <section id="view-library" class="view">
+        <div class="cloud-banner">
+          <span><strong>Library Cloud Sync:</strong> গজল লাইব্রেরি (<code>playlists</code>) ও ভিডিও লাইব্রেরি (<code>videos</code>) লোকাল নয় — সব ডিভাইসে রিয়েল-টাইমে সিঙ্ক হয়।</span>
+        </div>
+
+        <div class="seg-tabs" role="tablist">
+          <button class="seg-tab active" data-lib-tab="playlists">গজল লাইব্রেরি</button>
+          <button class="seg-tab" data-lib-tab="videos">ভিডিও লাইব্রেরি</button>
+        </div>
+
+        <!-- Gajal Library (Playlists) -->
+        <div id="libPlaylistsPane">
+          <div class="section-head">
+            <div class="section-title">
+              প্লেলিস্ট সমূহ
+              <span id="playlistCount" class="pill-count">0</span>
+            </div>
+            <button id="addPlaylistBtn" class="btn btn-primary btn-sm hidden">+ নতুন প্লেলিস্ট</button>
+          </div>
+          <div id="playlistsList" class="card-list"></div>
+        </div>
+
+        <!-- Video Library -->
+        <div id="libVideosPane" class="hidden">
+          <div class="section-head">
+            <div class="section-title">
+              ভিডিও সংগ্রহ
+              <span id="videoCount" class="pill-count">0</span>
+            </div>
+            <button id="addVideoBtn" class="btn btn-primary btn-sm hidden">+ নতুন ভিডিও</button>
+          </div>
+          <div id="videosList" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- TRASH BOX VIEW (ADMIN ONLY) -->
+      <section id="view-trash" class="view">
+        <div class="cloud-banner">
+          <span><strong>Trash Box Cloud Sync:</strong> ট্র্যাশ বক্স সম্পূর্ণ Firebase <code>trash</code> কালেকশনে সিঙ্ক হয় (লোকাল <code>localStorage</code> নয়)।</span>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title">
+            ট্র্যাশ বক্স
+            <span id="trashTotalCount" class="pill-count">0</span>
+          </div>
+          <button id="trashBackBtn" class="btn btn-soft btn-sm">← ফিরে যান</button>
+        </div>
+
+        <div class="seg-tabs cols-4" role="tablist">
+          <button class="seg-tab active" data-trash-filter="all">সব</button>
+          <button class="seg-tab" data-trash-filter="gojol">গজল</button>
+          <button class="seg-tab" data-trash-filter="playlist">প্লেলিস্ট</button>
+          <button class="seg-tab" data-trash-filter="video">ভিডিও</button>
+        </div>
+
+        <div class="admin-strip">
+          <button id="trashSelectAllBtn" class="btn btn-soft btn-sm">সব নির্বাচন</button>
+          <button id="trashRestoreSelBtn" class="btn btn-primary btn-sm hidden">পুনরুদ্ধার করুন</button>
+          <button id="trashPermDelSelBtn" class="btn btn-danger btn-sm hidden">স্থায়ীভাবে মুছুন</button>
+        </div>
+
+        <div id="trashList" class="card-list"></div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section id="view-about" class="view">
+        <div class="about-hero">
+          <svg width="68" height="68" viewBox="0 0 64 64" style="border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,0.28);">
+            <rect width="64" height="64" rx="16" fill="#022c22" stroke="#fbbf24" stroke-width="2.4" />
+            <path d="M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z" fill="#fbbf24" />
+            <path d="M44 19l2 4.5 4.8.5-3.6 3.2 1 4.8-4.2-2.5-4.2 2.5 1-4.8-3.6-3.2 4.8-.5z" fill="#fef3c7" />
+          </svg>
+          <h2>গজল ভুবন | Gojol Bhubon</h2>
+          <p>মোবাইল-বান্ধব বাংলা ইসলামিক গজল ও ভিডিও লাইব্রেরি</p>
+          <span class="version-chip">সংস্করণ 1.2 · Cloud Synced</span>
+        </div>
+
+        <div class="info-card">
+          <h3>অ্যাপ পরিচিতি</h3>
+          <div class="info-row"><span>প্রতিষ্ঠাতা</span><strong>Rakin Almas</strong></div>
+          <div class="info-row"><span>ভার্সন</span><strong>1.2</strong></div>
+          <div class="info-row"><span>ডেটাবেজ</span><strong>Firebase Firestore (Live)</strong></div>
+          <div class="info-row"><span>সিঙ্ক স্টোরেজ</span><strong>Not Local (Cloud: gojols, playlists, videos, trash)</strong></div>
+          <div class="info-row"><span>লোকাল স্টোরেজ</span><strong>শুধু ডার্ক মোড ও রিডার ফন্ট সাইজ</strong></div>
+        </div>
+
+        <div class="info-card">
+          <h3>রিপোর্ট ও ফিচার রিকোয়েস্ট</h3>
+          <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);line-height:1.55;">
+            কোনো গজলের ভুল, বাগ রিপোর্ট বা নতুন ফিচারের অনুরোধ জানাতে সরাসরি WhatsApp-এ যোগাযোগ করুন।
+          </p>
+          <a class="wa-btn" href="https://wa.me/8801728384587?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Gojol%20Bhubon%20%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%3A" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp: 01728384587
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAB (ADMIN ADD SONG) -->
+    <button id="fabAddSong" class="fab" aria-label="নতুন গজল যোগ করুন" title="নতুন গজল যোগ করুন">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="নিচের নেভিগেশন">
+      <button class="nav-btn active" data-nav="home">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>হোম</span>
+      </button>
+      <button class="nav-btn" data-nav="library">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>লাইব্রেরি</span>
+      </button>
+      <button class="nav-btn" data-nav="about">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>সম্পর্কে</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- SONG READER MODAL -->
+  <div id="readerModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet sheet-full">
+      <div class="modal-head">
+        <button id="readerCloseBtn" class="icon-btn" aria-label="বন্ধ করুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h3 id="readerHeadTitle" style="flex:1;">গজল</h3>
+        <div class="reader-toolbar-group">
+          <button id="readerFontToggleBtn" class="icon-soft-pill" title="ফন্ট সমন্বয়">Aa</button>
+          <button id="readerDeleteBtn" class="icon-danger-pill hidden" title="ট্র্যাশে পাঠান">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            মুছুন
+          </button>
+          <button id="readerEditBtn" class="icon-soft-pill hidden" title="সম্পাদনা">✎</button>
+        </div>
+      </div>
+
+      <div id="readerFontPopover" class="font-popover">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>ফন্ট:</span>
+          <button id="fontDecBtn" class="btn btn-soft btn-sm">A-</button>
+          <strong id="fontValLabel">18px</strong>
+          <button id="fontIncBtn" class="btn btn-soft btn-sm">A+</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>লাইন গ্যাপ:</span>
+          <button id="gapDecBtn" class="btn btn-soft btn-sm">−</button>
+          <strong id="gapValLabel">1.9</strong>
+          <button id="gapIncBtn" class="btn btn-soft btn-sm">+</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <img id="readerAlbumImg" class="reader-album hidden" alt="অ্যালবাম আর্ট" />
+        <div class="reader-meta">
+          <h2 id="readerTitle" class="reader-title"></h2>
+          <div id="readerArtist" class="reader-artist"></div>
+        </div>
+        <div id="readerLyrics" class="lyrics-display"></div>
+        <div id="readerAudioBox" class="hidden" style="margin-top:20px;">
+          <a id="readerAudioLink" class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener noreferrer">♪ অডিও শুনুন</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT SONG MODAL (ADMIN) -->
+  <div id="songEditorModal" class="modal-backdrop">
+    <div class="modal-sheet sheet-full">
+      <div class="modal-head">
+        <h3 id="songEditorTitle">নতুন গজল যোগ করুন</h3>
+        <button class="icon-btn" data-close="songEditorModal">✕</button>
+      </div>
+      <form id="songForm" class="modal-body">
+        <input type="hidden" id="editSongId" />
+        <div class="form-group">
+          <label class="form-label" for="songTitleInput">গজলের শিরোনাম *</label>
+          <input id="songTitleInput" class="form-control" type="text" required placeholder="যেমন: দুনিয়া সুন্দর মানুষ সুন্দর" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label" for="songArtistInput">শিল্পী / গীতিকার</label>
+            <input id="songArtistInput" class="form-control" type="text" placeholder="ঐচ্ছিক" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="songCategoryInput">ক্যাটাগরি</label>
+            <input id="songCategoryInput" class="form-control" type="text" placeholder="হামদ / নাত / ইসলামিক" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label" for="songAlignSelect">ডিফল্ট অ্যালাইনমেন্ট</label>
+            <select id="songAlignSelect" class="form-control">
+              <option value="left">বাম (Left)</option>
+              <option value="center">মাঝ (Center)</option>
+              <option value="right">ডান (Right)</option>
+              <option value="justify">জাস্টিফাই</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="songGapInput">লাইন গ্যাপ (<span id="editorGapVal">1.9</span>)</label>
+            <input id="songGapInput" type="range" min="1.3" max="2.8" step="0.1" value="1.9" style="width:100%;margin-top:10px;accent-color:var(--primary);" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">লিরিক্স (রিচ টেক্সট ফরম্যাটিং) *</label>
+          <div class="rte-toolbar">
+            <button type="button" class="rte-btn" data-cmd="bold">B</button>
+            <button type="button" class="rte-btn" data-cmd="italic"><i>I</i></button>
+            <button type="button" class="rte-btn" data-cmd="underline"><u>U</u></button>
+            <button type="button" class="rte-btn" data-align="left">বাম</button>
+            <button type="button" class="rte-btn" data-align="center">মাঝ</button>
+            <button type="button" class="rte-btn" data-align="right">ডান</button>
+            <button type="button" class="rte-btn" data-color="#065f46" style="color:#065f46;">A</button>
+            <button type="button" class="rte-btn" data-color="#d97706" style="color:#d97706;">A</button>
+            <button type="button" class="rte-btn" data-cmd="removeFormat">ক্লিয়ার</button>
+          </div>
+          <div id="songLyricsEditor" class="rte-editor" contenteditable="true" spellcheck="false"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="songAudioInput">অডিও লিংক (https://)</label>
+          <input id="songAudioInput" class="form-control" type="url" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="songAlbumInput">অ্যালবাম আর্ট ইমেজ লিংক (https://)</label>
+          <input id="songAlbumInput" class="form-control" type="url" placeholder="https://...webp / .jpg / .png" />
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="songEditorModal">বাতিল</button>
+        <button type="submit" form="songForm" class="btn btn-primary">Firebase-এ সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYLIST EDITOR MODAL -->
+  <div id="playlistEditorModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="playlistEditorTitle">নতুন প্লেলিস্ট</h3>
+        <button class="icon-btn" data-close="playlistEditorModal">✕</button>
+      </div>
+      <form id="playlistForm" class="modal-body">
+        <input type="hidden" id="editPlaylistId" />
+        <div class="form-group">
+          <label class="form-label" for="playlistNameInput">প্লেলিস্টের নাম *</label>
+          <input id="playlistNameInput" class="form-control" type="text" required placeholder="যেমন: রমজানের সেরা গজল" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="playlistDescInput">বিবরণ (ঐচ্ছিক)</label>
+          <input id="playlistDescInput" class="form-control" type="text" placeholder="সংক্ষিপ্ত নোট..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">গজল নির্বাচন করুন</label>
+          <div id="playlistSongPicker" style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:4px 8px;"></div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="playlistEditorModal">বাতিল</button>
+        <button type="submit" form="playlistForm" class="btn btn-primary">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYLIST DETAIL VIEW MODAL -->
+  <div id="playlistDetailModal" class="modal-backdrop">
+    <div class="modal-sheet sheet-full">
+      <div class="modal-head">
+        <button class="icon-btn" data-close="playlistDetailModal">‹</button>
+        <h3 id="plDetailTitle" style="flex:1;">প্লেলিস্ট</h3>
+        <div class="reader-toolbar-group">
+          <button id="plDetailEditBtn" class="icon-soft-pill hidden">✎</button>
+          <button id="plDetailDeleteBtn" class="icon-danger-pill hidden">মুছুন</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="plDetailDesc" style="margin:0 0 12px;color:var(--text-muted);font-size:0.88rem;"></p>
+        <div id="plDetailSongs" class="card-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TO PLAYLIST MODAL (FROM MULTI-SELECT) -->
+  <div id="assignPlaylistModal" class="modal-backdrop center">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>প্লেলিস্টে যোগ করুন</h3>
+        <button class="icon-btn" data-close="assignPlaylistModal">✕</button>
+      </div>
+      <div id="assignPlaylistBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- VIDEO EDITOR MODAL -->
+  <div id="videoEditorModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="videoEditorTitle">নতুন ভিডিও যোগ করুন</h3>
+        <button class="icon-btn" data-close="videoEditorModal">✕</button>
+      </div>
+      <form id="videoForm" class="modal-body">
+        <input type="hidden" id="editVideoId" />
+        <div class="form-group">
+          <label class="form-label" for="videoTitleInput">ভিডিও শিরোনাম *</label>
+          <input id="videoTitleInput" class="form-control" type="text" required placeholder="ভিডিওর নাম" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="videoUrlInput">YouTube / ভিডিও লিংক *</label>
+          <input id="videoUrlInput" class="form-control" type="url" required placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="videoDescInput">বিবরণ (ঐচ্ছিক)</label>
+          <textarea id="videoDescInput" class="form-control" rows="2" placeholder="শিল্পী বা বিবরণ..."></textarea>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="videoEditorModal">বাতিল</button>
+        <button type="submit" form="videoForm" class="btn btn-primary">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="videoPlayerModal" class="modal-backdrop center">
+    <div class="modal-sheet" style="max-width:600px;">
+      <div class="modal-head">
+        <h3 id="videoPlayerTitle">ভিডিও প্লেয়ার</h3>
+        <button class="icon-btn" data-close="videoPlayerModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="videoPlayerContainer"></div>
+        <p id="videoPlayerDesc" style="margin:10px 0 0;font-size:0.88rem;color:var(--text-muted);"></p>
+        <a id="videoExternalLink" class="btn btn-soft" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer">মূল লিংকে খুলুন ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (USERNAME HIDDEN) -->
+  <div id="loginModal" class="modal-backdrop center">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>অ্যাডমিন লগইন</h3>
+        <button class="icon-btn" data-close="loginModal">✕</button>
+      </div>
+      <form id="loginForm" class="modal-body" autocomplete="off">
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);">
+          কেবলমাত্র অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে গজল, লাইব্রেরি ও ট্র্যাশ বক্স পরিচালনা করা যাবে।
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">ইমেইল</label>
+          <input id="loginEmail" class="form-control" type="email" required autocomplete="off" placeholder="অ্যাডমিন ইমেইল লিখুন" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">পাসওয়ার্ড</label>
+          <input id="loginPassword" class="form-control" type="password" required autocomplete="new-password" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <div id="loginError" class="hidden" style="color:var(--danger);font-size:0.84rem;margin-top:4px;"></div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="loginModal">বাতিল</button>
+        <button type="submit" form="loginForm" class="btn btn-primary">লগইন করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK JSON IMPORT MODAL (ADMIN) -->
+  <div id="importModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>JSON গজল ইমপোর্ট (Firestore)</h3>
+        <button class="icon-btn" data-close="importModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);line-height:1.5;">
+          আগের HTML ফাইল থেকে কপি করা গজলের JSON অ্যারে নিচে পেস্ট করুন (<code>title</code> ও <code>lyrics</code> থাকলেই হবে)। সবগুলো সরাসরি Firebase <code>gojols</code> কালেকশনে যুক্ত হবে।
+        </p>
+        <textarea id="importJsonArea" class="form-control" rows="8" placeholder='[{"title":"গজলের নাম","artist":"শিল্পী","lyrics":"লিরিক্স..."}]'></textarea>
+        <div id="importStatus" style="margin-top:8px;font-size:0.83rem;color:var(--text-muted);"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="importModal">বাতিল</button>
+        <button id="runImportBtn" type="button" class="btn btn-primary">ইমপোর্ট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION WARNING MODAL -->
+  <div id="confirmModal" class="modal-backdrop center">
+    <div class="modal-sheet" style="max-width:390px;">
+      <div class="modal-head">
+        <h3 id="confirmTitle" style="color:var(--danger);">নিশ্চিত করুন</h3>
+        <button class="icon-btn" data-close="confirmModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;font-size:0.92rem;line-height:1.55;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close="confirmModal">বাতিল</button>
+        <button id="confirmYesBtn" type="button" class="btn btn-danger">হ্যাঁ, নিশ্চিত</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      onSnapshot,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // Firebase Configuration — Gojol Bhubon (Cloud Sync Only for ALL Data!)
+    // NOTE: gojols, playlists (Gajal Library), videos (Video Library), and
+    //       trash (Trash Box) are NOT stored in localStorage. Everything syncs
+    //       live via Firebase Firestore onSnapshot / setDoc / deleteDoc / batch.
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCsOxwd49D1na1fYzeh2BU1U5x6pkuEHOE",
+      authDomain: "gojol-bhubon.firebaseapp.com",
+      projectId: "gojol-bhubon",
+      storageBucket: "gojol-bhubon.firebasestorage.app",
+      messagingSenderId: "253960945890",
+      appId: "1:253960945890:web:56d3af1fc198b5e7bc5ebb"
+    };
+
+    const ADMIN_UID = "8xm0x9FimjZyAZu0QdjXHrNfJH43";
+    const COLLECTIONS = {
+      gojols: "gojols",
+      playlists: "playlists",
+      videos: "videos",
+      trash: "trash"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // UI-only preferences (NOT library/trash/song data)
+    const THEME_KEY = "gb_ui_theme";
+    const FONT_KEY = "gb_ui_reader_font";
+
+    // In-memory state populated exclusively from Firestore snapshots
+    const state = {
+      isAdmin: false,
+      user: null,
+      activeView: "home",
+      libTab: "playlists",
+      trashFilter: "all",
+      gojols: [],
+      playlists: [],
+      videos: [],
+      trash: [],
+      search: "",
+      activeSongId: null,
+      activePlaylistId: null,
+      readerFontSize: Math.min(28, Math.max(14, Number(localStorage.getItem(FONT_KEY)) || 18)),
+      readerLineHeight: 1.9,
+      selectionMode: null, // 'gojols' | 'playlists' | 'videos' | 'trash'
+      selectedIds: new Set(),
+      confirmCallback: null,
+      trashUnsub: null,
+      loadedFlags: { gojols: false, playlists: false, videos: false }
+    };
+
+    // DOM Helpers
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw) {
+      if (!raw) return "";
+      try {
+        const u = new URL(String(raw).trim());
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function extractYouTubeId(url) {
+      const s = String(url || "");
+      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    // Strict HTML sanitizer for rich-text lyrics (prevents XSS)
+    function sanitizeRichHtml(input) {
+      const raw = String(input ?? "");
+      if (!/[<>]/.test(raw)) {
+        return escapeHtml(raw).replace(/\n/g, "<br>");
+      }
+      const tpl = document.createElement("template");
+      tpl.innerHTML = raw;
+      const allowedTags = new Set(["B", "STRONG", "I", "EM", "U", "BR", "P", "DIV", "SPAN"]);
+      const allowedAlign = new Set(["left", "center", "right", "justify"]);
+      const walk = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return document.createTextNode(node.nodeValue || "");
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          return document.createDocumentFragment();
+        }
+        const tag = node.tagName.toUpperCase();
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT") {
+          return document.createDocumentFragment();
+        }
+        if (!allowedTags.has(tag)) {
+          const frag = document.createDocumentFragment();
+          node.childNodes.forEach((c) => frag.appendChild(walk(c)));
+          return frag;
+        }
+        const el = document.createElement(tag.toLowerCase());
+        const align = node.style?.textAlign;
+        if (align && allowedAlign.has(align)) {
+          el.style.textAlign = align;
+        }
+        const color = node.style?.color;
+        if (color && /^(#[0-9a-fA-F]{3,6}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))$/.test(color.trim())) {
+          el.style.color = color.trim();
+        }
+        node.childNodes.forEach((c) => el.appendChild(walk(c)));
+        return el;
+      };
+      const out = document.createElement("div");
+      tpl.content.childNodes.forEach((c) => out.appendChild(walk(c)));
+      return out.innerHTML;
+    }
+
+    function stripHtml(html) {
+      const div = document.createElement("div");
+      div.innerHTML = String(html || "");
+      return (div.textContent || div.innerText || "").trim();
+    }
+
+    function makeId(prefix = "id") {
+      if (crypto?.randomUUID) return `${prefix}_${crypto.randomUUID().slice(0, 12)}`;
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function toast(msg, ms = 2600) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      $("toastWrap").appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, ms);
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = $("syncDot");
+      dot.className = "sync-dot" + (mode === "syncing" ? " syncing" : mode === "error" ? " error" : "");
+      $("syncStatusText").textContent = text;
+      const banner = $("cloudBanner");
+      if (mode === "error") {
+        banner.classList.add("error");
+        banner.innerHTML = `<strong>সিঙ্ক ত্রুটি:</strong> ${escapeHtml(text)}`;
+      } else {
+        banner.classList.remove("error");
+        banner.innerHTML = `<strong>ক্লাউড সিঙ্ক সক্রিয়:</strong> গজল, লাইব্রেরি ও ট্র্যাশ Firebase Firestore-এ সংরক্ষিত (লোকাল স্টোরেজ নয়)।`;
+      }
+    }
+
+    // Theme (UI preference only)
+    function applyTheme(theme) {
+      const t = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      $("themeIconMoon").classList.toggle("hidden", t === "dark");
+      $("themeIconSun").classList.toggle("hidden", t !== "dark");
+      $("menuDarkModeLabel").textContent = t === "dark" ? "লাইট মোড চালু করুন" : "ডার্ক মোড চালু করুন";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", t === "dark" ? "#06281e" : "#065f46");
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    // Modals
+    function openModal(id) {
+      const m = $(id);
+      if (!m) return;
+      m.classList.add("open");
+      m.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(id) {
+      const m = $(id);
+      if (!m) return;
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
+      if (id === "videoPlayerModal") {
+        $("videoPlayerContainer").innerHTML = "";
+      }
+      if (id === "readerModal") {
+        $("readerFontPopover").classList.remove("open");
+      }
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) closeModal(bd.id);
+      });
+    });
+
+    function openConfirm(title, message, yesLabel, onConfirm) {
+      $("confirmTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      $("confirmYesBtn").textContent = yesLabel || "হ্যাঁ, নিশ্চিত";
+      state.confirmCallback = onConfirm;
+      openModal("confirmModal");
+    }
+
+    $("confirmYesBtn").addEventListener("click", async () => {
+      const fn = state.confirmCallback;
+      state.confirmCallback = null;
+      closeModal("confirmModal");
+      if (fn) await fn();
+    });
+
+    // Menu Toggle
+    function closeMenu() {
+      $("dropdownMenu").classList.remove("open");
+      $("menuBackdrop").classList.remove("open");
+    }
+
+    $("menuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !$("dropdownMenu").classList.contains("open");
+      $("dropdownMenu").classList.toggle("open", willOpen);
+      $("menuBackdrop").classList.toggle("open", willOpen);
+    });
+    $("menuBackdrop").addEventListener("click", closeMenu);
+    $("themeQuickBtn").addEventListener("click", toggleTheme);
+    $("menuDarkMode").addEventListener("click", () => { toggleTheme(); closeMenu(); });
+
+    // Navigation
+    function switchView(viewName) {
+      if (viewName === "trash" && !state.isAdmin) {
+        toast("ট্র্যাশ বক্স শুধু অ্যাডমিনের জন্য।");
+        return;
+      }
+      exitSelectionMode();
+      state.activeView = viewName;
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      $(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.nav === viewName);
+      });
+      updateAdminUiVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.nav));
+    });
+    $("menuAboutBtn").addEventListener("click", () => { switchView("about"); closeMenu(); });
+    $("menuTrashBtn").addEventListener("click", () => { switchView("trash"); closeMenu(); });
+    $("trashBackBtn").addEventListener("click", () => switchView("home"));
+    $("menuImportBtn").addEventListener("click", () => {
+      closeMenu();
+      $("importStatus").textContent = "";
+      openModal("importModal");
+    });
+
+    // Library Sub-Tabs
+    document.querySelectorAll("[data-lib-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        exitSelectionMode();
+        state.libTab = btn.dataset.libTab;
+        document.querySelectorAll("[data-lib-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        $("libPlaylistsPane").classList.toggle("hidden", state.libTab !== "playlists");
+        $("libVideosPane").classList.toggle("hidden", state.libTab !== "videos");
+      });
+    });
+
+    // Trash Filter Tabs
+    document.querySelectorAll("[data-trash-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.trashFilter = btn.dataset.trashFilter;
+        state.selectedIds.clear();
+        document.querySelectorAll("[data-trash-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderTrash();
+        syncTrashActionButtons();
+      });
+    });
+
+    // Admin Auth UI
+    function updateAdminUiVisibility() {
+      const a = state.isAdmin;
+      $("adminBadge").classList.toggle("hidden", !a);
+      $("menuTrashBtn").classList.toggle("hidden", !a);
+      $("menuImportBtn").classList.toggle("hidden", !a);
+      $("addPlaylistBtn").classList.toggle("hidden", !a);
+      $("addVideoBtn").classList.toggle("hidden", !a);
+      $("homeAdminHint").classList.toggle("hidden", !a);
+      $("fabAddSong").classList.toggle("show", a && state.activeView === "home");
+      $("readerDeleteBtn").classList.toggle("hidden", !a);
+      $("readerEditBtn").classList.toggle("hidden", !a);
+      $("plDetailEditBtn").classList.toggle("hidden", !a);
+      $("plDetailDeleteBtn").classList.toggle("hidden", !a);
+      $("menuAuthLabel").textContent = a ? "অ্যাডমিন লগআউট" : "অ্যাডমিন লগইন";
+    }
+
+    $("menuAuthBtn").addEventListener("click", async () => {
+      closeMenu();
+      if (state.isAdmin) {
+        await signOut(auth);
+        toast("অ্যাডমিন মোড থেকে লগআউট হয়েছে।");
+        if (state.activeView === "trash") switchView("home");
+      } else {
+        $("loginForm").reset();
+        $("loginError").classList.add("hidden");
+        openModal("loginModal");
+      }
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("loginEmail").value.trim();
+      const password = $("loginPassword").value;
+      $("loginError").classList.add("hidden");
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        if (cred.user.uid !== ADMIN_UID) {
+          await signOut(auth);
+          $("loginError").textContent = "এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।";
+          $("loginError").classList.remove("hidden");
+          return;
+        }
+        closeModal("loginModal");
+        toast("অ্যাডমিন মোড চালু হয়েছে ✓");
+      } catch (err) {
+        $("loginError").textContent = "লগইন ব্যর্থ হয়েছে। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    // =========================================================================
+    // Real-time Firebase Firestore Listeners (ZERO localStorage for data)
+    // =========================================================================
+    function subscribePublicCollections() {
+      onSnapshot(
+        collection(db, COLLECTIONS.gojols),
+        (snap) => {
+          state.gojols = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.title || "").localeCompare(b.title || "", "bn"));
+          state.loadedFlags.gojols = true;
+          renderHome();
+          if (state.activePlaylistId) renderPlaylistDetail(state.activePlaylistId);
+          updateSyncLabel();
+        },
+        (err) => {
+          console.error("gojols snapshot error:", err);
+          state.loadedFlags.gojols = true;
+          renderHome(err.message);
+          setSyncStatus("error", "গজল লোড করা যায়নি (Rules/Key যাচাই করুন)।");
+        }
+      );
+
+      onSnapshot(
+        collection(db, COLLECTIONS.playlists),
+        (snap) => {
+          state.playlists = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.name || "").localeCompare(b.name || "", "bn"));
+          state.loadedFlags.playlists = true;
+          renderPlaylists();
+          updateSyncLabel();
+        },
+        (err) => {
+          console.error("playlists snapshot error:", err);
+          state.loadedFlags.playlists = true;
+          renderPlaylists(err.message);
+          setSyncStatus("error", "লাইব্রেরি প্লেলিস্ট লোড করা যায়নি (Firestore rules যাচাই করুন)।");
+        }
+      );
+
+      onSnapshot(
+        collection(db, COLLECTIONS.videos),
+        (snap) => {
+          state.videos = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+          state.loadedFlags.videos = true;
+          renderVideos();
+          updateSyncLabel();
+        },
+        (err) => {
+          console.error("videos snapshot error:", err);
+          state.loadedFlags.videos = true;
+          renderVideos(err.message);
+          setSyncStatus("error", "ভিডিও লাইব্রেরি লোড করা যায়নি।");
+        }
+      );
+    }
+
+    function updateSyncLabel() {
+      if (state.loadedFlags.gojols && state.loadedFlags.playlists && state.loadedFlags.videos) {
+        setSyncStatus("ok", "লাইভ ক্লাউড সিঙ্ক সক্রিয়");
+      }
+    }
+
+    function subscribeTrashForAdmin() {
+      if (state.trashUnsub) state.trashUnsub();
+      state.trashUnsub = onSnapshot(
+        collection(db, COLLECTIONS.trash),
+        (snap) => {
+          state.trash = snap.docs
+            .map((d) => ({ trashId: d.id, ...d.data() }))
+            .sort((a, b) => (b.deletedAtMs || 0) - (a.deletedAtMs || 0));
+          $("trashMenuCount").textContent = state.trash.length;
+          $("trashTotalCount").textContent = state.trash.length;
+          renderTrash();
+        },
+        (err) => {
+          console.error("trash snapshot error:", err);
+          toast("ট্র্যাশ বক্স সিঙ্ক ত্রুটি: Firestore rules যাচাই করুন।", 3500);
+        }
+      );
+    }
+
+    function unsubscribeTrash() {
+      if (state.trashUnsub) {
+        state.trashUnsub();
+        state.trashUnsub = null;
+      }
+      state.trash = [];
+      $("trashMenuCount").textContent = "0";
+      $("trashTotalCount").textContent = "0";
+      renderTrash();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user;
+      state.isAdmin = Boolean(user && user.uid === ADMIN_UID);
+      updateAdminUiVisibility();
+      if (state.isAdmin) {
+        subscribeTrashForAdmin();
+      } else {
+        unsubscribeTrash();
+        exitSelectionMode();
+      }
+      renderHome();
+      renderPlaylists();
+      renderVideos();
+    });
+
+    subscribePublicCollections();
+
+    // =========================================================================
+    // Long-Press & Multi-Selection Helpers
+    // =========================================================================
+    function attachLongPress(el, onLongPress, onClick) {
+      let timer = null;
+      let triggered = false;
+      const start = () => {
+        if (!state.isAdmin) return;
+        triggered = false;
+        timer = setTimeout(() => {
+          triggered = true;
+          if (navigator.vibrate) navigator.vibrate(25);
+          onLongPress();
+        }, 480);
+      };
+      const cancel = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+      };
+      el.addEventListener("touchstart", start, { passive: true });
+      el.addEventListener("touchend", cancel);
+      el.addEventListener("touchmove", cancel);
+      el.addEventListener("mousedown", (e) => { if (e.button === 0) start(); });
+      el.addEventListener("mouseup", cancel);
+      el.addEventListener("mouseleave", cancel);
+      el.addEventListener("click", (e) => {
+        if (triggered) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggered = false;
+          return;
+        }
+        onClick(e);
+      });
+    }
+
+    function enterSelectionMode(mode, id) {
+      if (!state.isAdmin) return;
+      state.selectionMode = mode;
+      state.selectedIds.add(id);
+      updateSelectionBar();
+      rerenderActiveList();
+    }
+
+    function toggleSelectId(id) {
+      if (state.selectedIds.has(id)) state.selectedIds.delete(id);
+      else state.selectedIds.add(id);
+      if (state.selectedIds.size === 0) {
+        exitSelectionMode();
+        return;
+      }
+      updateSelectionBar();
+      rerenderActiveList();
+    }
+
+    function exitSelectionMode() {
+      state.selectionMode = null;
+      state.selectedIds.clear();
+      $("selectionBar").classList.remove("open");
+      rerenderActiveList();
+      syncTrashActionButtons();
+    }
+
+    function updateSelectionBar() {
+      const n = state.selectedIds.size;
+      const open = Boolean(state.selectionMode && n > 0 && state.selectionMode !== "trash");
+      $("selectionBar").classList.toggle("open", open);
+      $("selectionCount").textContent = `${n} টি নির্বাচিত`;
+      $("selAddPlaylistBtn").classList.toggle("hidden", state.selectionMode !== "gojols");
+      $("selRestoreBtn").classList.add("hidden");
+    }
+
+    function rerenderActiveList() {
+      renderHome();
+      renderPlaylists();
+      renderVideos();
+      renderTrash();
+    }
+
+    $("selCancelBtn").addEventListener("click", exitSelectionMode);
+    $("selDeleteBtn").addEventListener("click", async () => {
+      const ids = Array.from(state.selectedIds);
+      const mode = state.selectionMode;
+      if (!ids.length || !mode) return;
+      openConfirm(
+        "ট্র্যাশ বক্সে পাঠাবেন?",
+        `নির্বাচিত ${ids.length} টি আইটেম ট্র্যাশ বক্সে (Firebase Cloud) সরানো হবে। পরে চাইলে পুনরুদ্ধার করতে পারবেন।`,
+        "ট্র্যাশে পাঠান",
+        async () => {
+          await moveMultipleToTrash(mode, ids);
+          exitSelectionMode();
+        }
+      );
+    });
+
+    $("selAddPlaylistBtn").addEventListener("click", () => {
+      const ids = Array.from(state.selectedIds);
+      if (!ids.length) return;
+      const body = $("assignPlaylistBody");
+      if (!state.playlists.length) {
+        body.innerHTML = `<div class="empty-state"><h3>কোনো প্লেলিস্ট নেই</h3><p>আগে লাইব্রেরি ট্যাব থেকে একটি নতুন প্লেলিস্ট তৈরি করুন।</p></div>`;
+      } else {
+        body.innerHTML = state.playlists.map((pl) => `
+          <button class="menu-item" data-assign-pl="${escapeHtml(pl.id)}">
+            <span>📁 ${escapeHtml(pl.name)}</span>
+            <span class="pill-count" style="margin-left:auto;">${(pl.songIds || []).length}</span>
+          </button>
+        `).join("");
+        body.querySelectorAll("[data-assign-pl]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const pl = state.playlists.find((x) => x.id === btn.dataset.assignPl);
+            if (!pl) return;
+            const merged = Array.from(new Set([...(pl.songIds || []), ...ids]));
+            try {
+              await updateDoc(doc(db, COLLECTIONS.playlists, pl.id), {
+                songIds: merged,
+                updatedAtMs: Date.now()
+              });
+              closeModal("assignPlaylistModal");
+              exitSelectionMode();
+              toast(`"${pl.name}"-এ ${ids.length} টি গজল যুক্ত হয়েছে।`);
+            } catch (err) {
+              toast("প্লেলিস্ট আপডেট ব্যর্থ হয়েছে।");
+            }
+          });
+        });
+      }
+      openModal("assignPlaylistModal");
+    });
+
+    // =========================================================================
+    // Cloud Move-to-Trash, Restore & Permanent Delete (Firestore writeBatch)
+    // =========================================================================
+    async function moveItemToTrash(itemType, itemId) {
+      if (!state.isAdmin) return;
+      let colName, item, trashPrefix;
+      if (itemType === "gojol") {
+        colName = COLLECTIONS.gojols;
+        trashPrefix = "gojol";
+        item = state.gojols.find((x) => x.id === itemId);
+      } else if (itemType === "playlist") {
+        colName = COLLECTIONS.playlists;
+        trashPrefix = "playlist";
+        item = state.playlists.find((x) => x.id === itemId);
+      } else {
+        colName = COLLECTIONS.videos;
+        trashPrefix = "video";
+        item = state.videos.find((x) => x.id === itemId);
+      }
+      if (!item) return;
+      const { id, ...cleanData } = item;
+      const batch = writeBatch(db);
+      const trashRef = doc(db, COLLECTIONS.trash, `${trashPrefix}_${id}`);
+      batch.set(trashRef, {
+        itemType,
+        originalId: id,
+        data: cleanData,
+        deletedAtMs: Date.now(),
+        deletedAt: serverTimestamp(),
+        deletedBy: state.user?.uid || ADMIN_UID
+      });
+      batch.delete(doc(db, colName, id));
+      await batch.commit();
+      toast("আইটেমটি ক্লাউড ট্র্যাশ বক্সে সরানো হয়েছে।");
+    }
+
+    async function moveMultipleToTrash(mode, ids) {
+      if (!state.isAdmin || !ids.length) return;
+      const itemType = mode === "gojols" ? "gojol" : mode === "playlists" ? "playlist" : "video";
+      const list = mode === "gojols" ? state.gojols : mode === "playlists" ? state.playlists : state.videos;
+      const colName = COLLECTIONS[mode];
+      const batch = writeBatch(db);
+      let count = 0;
+      ids.forEach((rawId) => {
+        const item = list.find((x) => x.id === rawId);
+        if (!item) return;
+        const { id, ...cleanData } = item;
+        batch.set(doc(db, COLLECTIONS.trash, `${itemType}_${id}`), {
+          itemType,
+          originalId: id,
+          data: cleanData,
+          deletedAtMs: Date.now(),
+          deletedAt: serverTimestamp(),
+          deletedBy: state.user?.uid || ADMIN_UID
+        });
+        batch.delete(doc(db, colName, id));
+        count++;
+      });
+      if (!count) return;
+      await batch.commit();
+      toast(`${count} টি আইটেম ক্লাউড ট্র্যাশ বক্সে পাঠানো হয়েছে।`);
+    }
+
+    async function restoreTrashItems(trashIds) {
+      if (!state.isAdmin || !trashIds.length) return;
+      const batch = writeBatch(db);
+      let count = 0;
+      trashIds.forEach((tid) => {
+        const t = state.trash.find((x) => x.trashId === tid);
+        if (!t || !t.originalId || !t.data) return;
+        const targetCol =
+          t.itemType === "gojol" ? COLLECTIONS.gojols :
+          t.itemType === "playlist" ? COLLECTIONS.playlists :
+          COLLECTIONS.videos;
+        batch.set(doc(db, targetCol, t.originalId), {
+          ...t.data,
+          updatedAtMs: Date.now()
+        });
+        batch.delete(doc(db, COLLECTIONS.trash, tid));
+        count++;
+      });
+      if (!count) return;
+      await batch.commit();
+      state.selectedIds.clear();
+      syncTrashActionButtons();
+      toast(`${count} টি আইটেম সফলভাবে পুনরুদ্ধার হয়েছে।`);
+    }
+
+    async function permanentDeleteTrashItems(trashIds) {
+      if (!state.isAdmin || !trashIds.length) return;
+      const batch = writeBatch(db);
+      trashIds.forEach((tid) => {
+        batch.delete(doc(db, COLLECTIONS.trash, tid));
+      });
+      await batch.commit();
+      state.selectedIds.clear();
+      syncTrashActionButtons();
+      toast(`${trashIds.length} টি আইটেম স্থায়ীভাবে মুছে ফেলা হয়েছে।`);
+    }
+
+    // =========================================================================
+    // Rendering: Home Songs
+    // =========================================================================
+    function renderHome(errMsg) {
+      const box = $("homeSongsList");
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.gojols.filter((s) => {
+        if (!q) return true;
+        const hay = `${s.title || ""} ${s.artist || ""} ${s.category || ""} ${stripHtml(s.lyrics || "")}`.toLowerCase();
+        return hay.includes(q);
+      });
+      $("homeSongCount").textContent = filtered.length;
+
+      if (!state.loadedFlags.gojols) return;
+      if (errMsg) {
+        box.innerHTML = `<div class="empty-state"><h3>Firebase সংযোগ ত্রুটি</h3><p>${escapeHtml(errMsg)}</p></div>`;
+        return;
+      }
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-state">
+          <h3>${q ? "কোনো গজল পাওয়া যায়নি" : "এখনও কোনো গজল নেই"}</h3>
+          <p>${q ? "ভিন্ন শব্দ লিখে খুঁজে দেখুন।" : (state.isAdmin ? "নিচের + বাটন চাপুন অথবা 3-dot মেনু থেকে 'JSON গজল ইমপোর্ট' ব্যবহার করুন।" : "অ্যাডমিন গজল যুক্ত করলে এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।")}</p>
+        </div>`;
+        return;
+      }
+
+      box.classList.toggle("selecting", state.selectionMode === "gojols");
+      box.innerHTML = "";
+      filtered.forEach((song, idx) => {
+        const card = document.createElement("div");
+        const isSel = state.selectionMode === "gojols" && state.selectedIds.has(song.id);
+        card.className = "song-card" + (isSel ? " selected" : "");
+        const artUrl = safeUrl(song.albumArt);
+        const thumbInner = artUrl
+          ? `<img src="${escapeHtml(artUrl)}" alt="" loading="lazy" />`
+          : escapeHtml(String(idx + 1).padStart(2, "0"));
+        const cat = song.category ? `<span class="tag-chip">${escapeHtml(song.category)}</span>` : "";
+        card.innerHTML = `
+          <div class="select-check">${isSel ? "✓" : ""}</div>
+          <div class="song-thumb">${thumbInner}</div>
+          <div class="song-meta">
+            <div class="song-title">${escapeHtml(song.title || "শিরোনামহীন গজল")}</div>
+            <div class="song-sub">${cat}<span>${escapeHtml(song.artist || "গজল ভুবন")}</span></div>
+          </div>
+          <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        `;
+        attachLongPress(
+          card,
+          () => enterSelectionMode("gojols", song.id),
+          () => {
+            if (state.selectionMode === "gojols") {
+              toggleSelectId(song.id);
+            } else {
+              openReader(song.id);
+            }
+          }
+        );
+        box.appendChild(card);
+      });
+    }
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      $("searchClearBtn").classList.toggle("show", Boolean(state.search));
+      renderHome();
+    });
+    $("searchClearBtn").addEventListener("click", () => {
+      state.search = "";
+      $("searchInput").value = "";
+      $("searchClearBtn").classList.remove("show");
+      renderHome();
+    });
+
+    // =========================================================================
+    // Song Reader + Font Menu + Red Delete Button Beside Font Menu
+    // =========================================================================
+    function openReader(songId) {
+      const song = state.gojols.find((s) => s.id === songId);
+      if (!song) return;
+      state.activeSongId = song.id;
+      state.readerLineHeight = Number(song.lineHeight) || 1.9;
+      $("readerHeadTitle").textContent = song.title || "গজল";
+      $("readerTitle").textContent = song.title || "শিরোনামহীন গজল";
+      const artistParts = [];
+      if (song.artist) artistParts.push(`<span>শিল্পী: ${escapeHtml(song.artist)}</span>`);
+      if (song.category) artistParts.push(`<span class="tag-chip">${escapeHtml(song.category)}</span>`);
+      $("readerArtist").innerHTML = artistParts.join("") || "<span>গজল ভুবন</span>";
+
+      const artUrl = safeUrl(song.albumArt);
+      $("readerAlbumImg").classList.toggle("hidden", !artUrl);
+      if (artUrl) $("readerAlbumImg").src = artUrl;
+
+      const lyricsEl = $("readerLyrics");
+      lyricsEl.innerHTML = sanitizeRichHtml(song.lyrics || "");
+      lyricsEl.style.textAlign = ["left", "center", "right", "justify"].includes(song.align) ? song.align : "left";
+      applyReaderTypography();
+
+      const audioUrl = safeUrl(song.audioUrl);
+      $("readerAudioBox").classList.toggle("hidden", !audioUrl);
+      if (audioUrl) $("readerAudioLink").href = audioUrl;
+
+      updateAdminUiVisibility();
+      openModal("readerModal");
+    }
+
+    function applyReaderTypography() {
+      const el = $("readerLyrics");
+      el.style.fontSize = `${state.readerFontSize}px`;
+      el.style.lineHeight = String(state.readerLineHeight);
+      $("fontValLabel").textContent = `${state.readerFontSize}px`;
+      $("gapValLabel").textContent = state.readerLineHeight.toFixed(1);
+    }
+
+    $("readerCloseBtn").addEventListener("click", () => closeModal("readerModal"));
+    $("readerFontToggleBtn").addEventListener("click", () => {
+      $("readerFontPopover").classList.toggle("open");
+    });
+    $("fontDecBtn").addEventListener("click", () => {
+      state.readerFontSize = Math.max(14, state.readerFontSize - 1);
+      localStorage.setItem(FONT_KEY, String(state.readerFontSize));
+      applyReaderTypography();
+    });
+    $("fontIncBtn").addEventListener("click", () => {
+      state.readerFontSize = Math.min(28, state.readerFontSize + 1);
+      localStorage.setItem(FONT_KEY, String(state.readerFontSize));
+      applyReaderTypography();
+    });
+    $("gapDecBtn").addEventListener("click", () => {
+      state.readerLineHeight = Math.max(1.3, Number((state.readerLineHeight - 0.1).toFixed(1)));
+      applyReaderTypography();
+    });
+    $("gapIncBtn").addEventListener("click", () => {
+      state.readerLineHeight = Math.min(2.8, Number((state.readerLineHeight + 0.1).toFixed(1)));
+      applyReaderTypography();
+    });
+
+    // Red Delete button right beside font adjustment menu inside song card reader
+    $("readerDeleteBtn").addEventListener("click", () => {
+      if (!state.isAdmin || !state.activeSongId) return;
+      const song = state.gojols.find((s) => s.id === state.activeSongId);
+      openConfirm(
+        "গজলটি ট্র্যাশে পাঠাবেন?",
+        `"${song?.title || "এই গজল"}" Firebase ক্লাউড ট্র্যাশ বক্সে সরানো হবে। পরে চাইলে পুনরুদ্ধার করতে পারবেন।`,
+        "ট্র্যাশে পাঠান",
+        async () => {
+          const targetId = state.activeSongId;
+          closeModal("readerModal");
+          await moveItemToTrash("gojol", targetId);
+        }
+      );
+    });
+
+    $("readerEditBtn").addEventListener("click", () => {
+      if (!state.isAdmin || !state.activeSongId) return;
+      const song = state.gojols.find((s) => s.id === state.activeSongId);
+      if (!song) return;
+      closeModal("readerModal");
+      openSongEditor(song);
+    });
+
+    // =========================================================================
+    // Song Add / Edit (Admin)
+    // =========================================================================
+    function openSongEditor(song = null) {
+      $("songForm").reset();
+      $("editSongId").value = song ? song.id : "";
+      $("songEditorTitle").textContent = song ? "গজল সম্পাদনা করুন" : "নতুন গজল যোগ করুন";
+      $("songTitleInput").value = song?.title || "";
+      $("songArtistInput").value = song?.artist || "";
+      $("songCategoryInput").value = song?.category || "";
+      $("songAlignSelect").value = song?.align || "left";
+      const gap = Number(song?.lineHeight) || 1.9;
+      $("songGapInput").value = String(gap);
+      $("editorGapVal").textContent = gap.toFixed(1);
+      $("songAudioInput").value = song?.audioUrl || "";
+      $("songAlbumInput").value = song?.albumArt || "";
+      const editor = $("songLyricsEditor");
+      editor.innerHTML = song ? sanitizeRichHtml(song.lyrics || "") : "";
+      editor.style.textAlign = $("songAlignSelect").value;
+      editor.style.lineHeight = String(gap);
+      openModal("songEditorModal");
+    }
+
+    $("fabAddSong").addEventListener("click", () => openSongEditor(null));
+    $("songAlignSelect").addEventListener("change", (e) => {
+      $("songLyricsEditor").style.textAlign = e.target.value;
+    });
+    $("songGapInput").addEventListener("input", (e) => {
+      $("editorGapVal").textContent = Number(e.target.value).toFixed(1);
+      $("songLyricsEditor").style.lineHeight = e.target.value;
+    });
+
+    document.querySelectorAll(".rte-toolbar [data-cmd]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("songLyricsEditor").focus();
+        document.execCommand(btn.dataset.cmd, false, null);
+      });
+    });
+    document.querySelectorAll(".rte-toolbar [data-align]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("songAlignSelect").value = btn.dataset.align;
+        $("songLyricsEditor").style.textAlign = btn.dataset.align;
+      });
+    });
+    document.querySelectorAll(".rte-toolbar [data-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("songLyricsEditor").focus();
+        document.execCommand("foreColor", false, btn.dataset.color);
+      });
+    });
+
+    $("songForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const title = $("songTitleInput").value.trim();
+      const lyrics = sanitizeRichHtml($("songLyricsEditor").innerHTML);
+      if (!title || !stripHtml(lyrics)) {
+        toast("গজলের শিরোনাম ও লিরিক্স লিখুন।");
+        return;
+      }
+      const id = $("editSongId").value || makeId("gojol");
+      const data = {
+        title,
+        artist: $("songArtistInput").value.trim(),
+        category: $("songCategoryInput").value.trim(),
+        align: $("songAlignSelect").value,
+        lineHeight: Number($("songGapInput").value) || 1.9,
+        lyrics,
+        audioUrl: safeUrl($("songAudioInput").value),
+        albumArt: safeUrl($("songAlbumInput").value),
+        updatedAtMs: Date.now()
+      };
+      try {
+        await setDoc(doc(db, COLLECTIONS.gojols, id), data, { merge: true });
+        closeModal("songEditorModal");
+        toast("গজল Firebase-এ সেভ হয়েছে ✓");
+      } catch (err) {
+        console.error(err);
+        toast("গজল সেভ করতে সমস্যা হয়েছে।");
+      }
+    });
+
+    // Bulk JSON Import (Admin)
+    $("runImportBtn").addEventListener("click", async () => {
+      if (!state.isAdmin) return;
+      const status = $("importStatus");
+      let parsed;
+      try {
+        parsed = JSON.parse($("importJsonArea").value);
+        if (!Array.isArray(parsed)) throw new Error("JSON একটি array [...] হতে হবে।");
+      } catch (err) {
+        status.textContent = "সঠিক JSON দিন: " + err.message;
+        status.style.color = "var(--danger)";
+        return;
+      }
+      const valid = parsed.filter((x) => x && x.title && x.lyrics);
+      if (!valid.length) {
+        status.textContent = "কোনো বৈধ গজল (title ও lyrics সহ) পাওয়া যায়নি।";
+        return;
+      }
+      status.style.color = "var(--text-muted)";
+      status.textContent = `${valid.length} টি গজল আপলোড হচ্ছে...`;
+      try {
+        const chunkSize = 400;
+        for (let i = 0; i < valid.length; i += chunkSize) {
+          const batch = writeBatch(db);
+          valid.slice(i, i + chunkSize).forEach((s) => {
+            const id = s.id ? String(s.id).replace(/[^a-zA-Z0-9_-]/g, "_") : makeId("gojol");
+            batch.set(doc(db, COLLECTIONS.gojols, id), {
+              title: String(s.title).trim(),
+              artist: String(s.artist || "").trim(),
+              category: String(s.category || "").trim(),
+              align: ["left", "center", "right", "justify"].includes(s.align) ? s.align : "left",
+              lineHeight: Number(s.lineHeight) || 1.9,
+              lyrics: sanitizeRichHtml(String(s.lyrics)),
+              audioUrl: safeUrl(s.audioUrl || s.audio || ""),
+              albumArt: safeUrl(s.albumArt || s.image || ""),
+              updatedAtMs: Date.now()
+            }, { merge: true });
+          });
+          await batch.commit();
+        }
+        closeModal("importModal");
+        $("importJsonArea").value = "";
+        toast(`${valid.length} টি গজল Firebase-এ ইমপোর্ট হয়েছে ✓`);
+      } catch (err) {
+        status.textContent = "ইমপোর্ট ব্যর্থ: " + err.message;
+        status.style.color = "var(--danger)";
+      }
+    });
+
+    // =========================================================================
+    // Rendering & CRUD: Gajal Library (Playlists — Cloud Synced)
+    // =========================================================================
+    function renderPlaylists(errMsg) {
+      const box = $("playlistsList");
+      $("playlistCount").textContent = state.playlists.length;
+      if (!state.loadedFlags.playlists) return;
+      if (errMsg) {
+        box.innerHTML = `<div class="empty-state"><h3>প্লেলিস্ট লোড ত্রুটি</h3><p>${escapeHtml(errMsg)}</p></div>`;
+        return;
+      }
+      if (!state.playlists.length) {
+        box.innerHTML = `<div class="empty-state">
+          <h3>কোনো প্লেলিস্ট তৈরি হয়নি</h3>
+          <p>${state.isAdmin ? "উপরের '+ নতুন প্লেলিস্ট' বাটন দিয়ে গজল লাইব্রেরি সাজান। সব সরাসরি Firebase-এ সেভ হবে।" : "অ্যাডমিন প্লেলিস্ট যুক্ত করলে এখানে সব ডিভাইসে দেখা যাবে।"}</p>
+        </div>`;
+        return;
+      }
+      box.classList.toggle("selecting", state.selectionMode === "playlists");
+      box.innerHTML = "";
+      state.playlists.forEach((pl) => {
+        const isSel = state.selectionMode === "playlists" && state.selectedIds.has(pl.id);
+        const card = document.createElement("div");
+        card.className = "playlist-card" + (isSel ? " selected" : "");
+        const count = Array.isArray(pl.songIds) ? pl.songIds.length : 0;
+        card.innerHTML = `
+          <div class="select-check">${isSel ? "✓" : ""}</div>
+          <div class="folder-icon">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="song-meta">
+            <div class="song-title">${escapeHtml(pl.name || "প্লেলিস্ট")}</div>
+            <div class="song-sub">${count} টি গজল${pl.description ? " · " + escapeHtml(pl.description) : ""}</div>
+          </div>
+          <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        `;
+        attachLongPress(
+          card,
+          () => enterSelectionMode("playlists", pl.id),
+          () => {
+            if (state.selectionMode === "playlists") toggleSelectId(pl.id);
+            else openPlaylistDetail(pl.id);
+          }
+        );
+        box.appendChild(card);
+      });
+    }
+
+    function openPlaylistEditor(pl = null) {
+      $("editPlaylistId").value = pl ? pl.id : "";
+      $("playlistEditorTitle").textContent = pl ? "প্লেলিস্ট সম্পাদনা" : "নতুন প্লেলিস্ট তৈরি";
+      $("playlistNameInput").value = pl?.name || "";
+      $("playlistDescInput").value = pl?.description || "";
+      const selected = new Set(pl?.songIds || []);
+      const picker = $("playlistSongPicker");
+      if (!state.gojols.length) {
+        picker.innerHTML = `<p style="padding:10px;font-size:0.84rem;color:var(--text-muted);">আগে হোমে গজল যোগ করুন।</p>`;
+      } else {
+        picker.innerHTML = state.gojols.map((s) => `
+          <label class="pick-row">
+            <input type="checkbox" value="${escapeHtml(s.id)}" ${selected.has(s.id) ? "checked" : ""} />
+            <span style="font-size:0.9rem;">${escapeHtml(s.title)}</span>
+          </label>
+        `).join("");
+      }
+      openModal("playlistEditorModal");
+    }
+
+    $("addPlaylistBtn").addEventListener("click", () => openPlaylistEditor(null));
+
+    $("playlistForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const name = $("playlistNameInput").value.trim();
+      if (!name) return;
+      const songIds = Array.from($("playlistSongPicker").querySelectorAll("input:checked")).map((i) => i.value);
+      const id = $("editPlaylistId").value || makeId("pl");
+      try {
+        await setDoc(doc(db, COLLECTIONS.playlists, id), {
+          name,
+          description: $("playlistDescInput").value.trim(),
+          songIds,
+          updatedAtMs: Date.now()
+        }, { merge: true });
+        closeModal("playlistEditorModal");
+        toast("প্লেলিস্ট ক্লাউডে সেভ হয়েছে ✓");
+        if (state.activePlaylistId === id) renderPlaylistDetail(id);
+      } catch (err) {
+        toast("প্লেলিস্ট সেভ ব্যর্থ হয়েছে।");
+      }
+    });
+
+    function openPlaylistDetail(plId) {
+      state.activePlaylistId = plId;
+      renderPlaylistDetail(plId);
+      updateAdminUiVisibility();
+      openModal("playlistDetailModal");
+    }
+
+    function renderPlaylistDetail(plId) {
+      const pl = state.playlists.find((x) => x.id === plId);
+      if (!pl) return;
+      $("plDetailTitle").textContent = pl.name || "প্লেলিস্ট";
+      $("plDetailDesc").textContent = pl.description || `${(pl.songIds || []).length} টি গজল (Cloud Synced)`;
+      const wrap = $("plDetailSongs");
+      const songs = (pl.songIds || [])
+        .map((id) => state.gojols.find((g) => g.id === id))
+        .filter(Boolean);
+      if (!songs.length) {
+        wrap.innerHTML = `<div class="empty-state"><h3>প্লেলিস্টটি খালি</h3><p>অ্যাডমিন সম্পাদনা করে গজল যুক্ত করতে পারবেন।</p></div>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      songs.forEach((s, idx) => {
+        const el = document.createElement("div");
+        el.className = "song-card";
+        el.innerHTML = `
+          <div class="song-thumb">${String(idx + 1).padStart(2, "0")}</div>
+          <div class="song-meta">
+            <div class="song-title">${escapeHtml(s.title)}</div>
+            <div class="song-sub">${escapeHtml(s.artist || "গজল ভুবন")}</div>
+          </div>
+          <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        `;
+        el.addEventListener("click", () => {
+          closeModal("playlistDetailModal");
+          openReader(s.id);
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    $("plDetailEditBtn").addEventListener("click", () => {
+      const pl = state.playlists.find((x) => x.id === state.activePlaylistId);
+      if (!pl) return;
+      openPlaylistEditor(pl);
+    });
+
+    $("plDetailDeleteBtn").addEventListener("click", () => {
+      const pl = state.playlists.find((x) => x.id === state.activePlaylistId);
+      if (!pl) return;
+      openConfirm(
+        "প্লেলিস্ট ট্র্যাশে পাঠাবেন?",
+        `"${pl.name}" প্লেলিস্টটি Firebase ট্র্যাশ বক্সে পাঠানো হবে।`,
+        "ট্র্যাশে পাঠান",
+        async () => {
+          closeModal("playlistDetailModal");
+          await moveItemToTrash("playlist", pl.id);
+        }
+      );
+    });
+
+    // =========================================================================
+    // Rendering & CRUD: Video Library (Cloud Synced)
+    // =========================================================================
+    function renderVideos(errMsg) {
+      const box = $("videosList");
+      $("videoCount").textContent = state.videos.length;
+      if (!state.loadedFlags.videos) return;
+      if (errMsg) {
+        box.innerHTML = `<div class="empty-state"><h3>ভিডিও লোড ত্রুটি</h3><p>${escapeHtml(errMsg)}</p></div>`;
+        return;
+      }
+      if (!state.videos.length) {
+        box.innerHTML = `<div class="empty-state">
+          <h3>কোনো ভিডিও যুক্ত নেই</h3>
+          <p>${state.isAdmin ? "'+ নতুন ভিডিও' বাটনে চাপ দিয়ে YouTube বা ভিডিও লিংক Firebase-এ যুক্ত করুন।" : "নতুন ভিডিও যুক্ত হলে এখানে সরাসরি দেখা যাবে।"}</p>
+        </div>`;
+        return;
+      }
+      box.classList.toggle("selecting", state.selectionMode === "videos");
+      box.innerHTML = "";
+      state.videos.forEach((v) => {
+        const isSel = state.selectionMode === "videos" && state.selectedIds.has(v.id);
+        const ytId = v.youtubeId || extractYouTubeId(v.url);
+        const thumb = ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : "";
+        const card = document.createElement("div");
+        card.className = "video-card" + (isSel ? " selected" : "");
+        card.innerHTML = `
+          <div class="video-thumb-wrap">
+            ${thumb ? `<img src="${escapeHtml(thumb)}" alt="" loading="lazy" />` : `<div style="color:#fde68a;font-size:0.9rem;">ভিডিও প্রিভিউ</div>`}
+            <div class="play-overlay">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <div class="select-check">${isSel ? "✓" : ""}</div>
+            <div class="song-meta">
+              <div class="song-title">${escapeHtml(v.title || "ভিডিও")}</div>
+              <div class="song-sub">${escapeHtml(v.description || "ভিডিও লাইব্রেরি")}</div>
+            </div>
+            ${state.isAdmin && state.selectionMode !== "videos" ? `
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="icon-soft-pill" data-edit-vid="${escapeHtml(v.id)}">✎</button>
+                <button class="icon-danger-pill" data-del-vid="${escapeHtml(v.id)}">মুছুন</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+        const thumbWrap = card.querySelector(".video-thumb-wrap");
+        attachLongPress(
+          thumbWrap,
+          () => enterSelectionMode("videos", v.id),
+          () => {
+            if (state.selectionMode === "videos") toggleSelectId(v.id);
+            else openVideoPlayer(v);
+          }
+        );
+        card.querySelector(".video-info").addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          if (state.selectionMode === "videos") toggleSelectId(v.id);
+        });
+        const editBtn = card.querySelector("[data-edit-vid]");
+        const delBtn = card.querySelector("[data-del-vid]");
+        if (editBtn) editBtn.addEventListener("click", (e) => { e.stopPropagation(); openVideoEditor(v); });
+        if (delBtn) delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openConfirm(
+            "ভিডিওটি ট্র্যাশে পাঠাবেন?",
+            `"${v.title}" Firebase ট্র্যাশ বক্সে সরানো হবে।`,
+            "ট্র্যাশে পাঠান",
+            () => moveItemToTrash("video", v.id)
+          );
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function openVideoEditor(v = null) {
+      $("editVideoId").value = v ? v.id : "";
+      $("videoEditorTitle").textContent = v ? "ভিডিও সম্পাদনা" : "নতুন ভিডিও যোগ করুন";
+      $("videoTitleInput").value = v?.title || "";
+      $("videoUrlInput").value = v?.url || "";
+      $("videoDescInput").value = v?.description || "";
+      openModal("videoEditorModal");
+    }
+
+    $("addVideoBtn").addEventListener("click", () => openVideoEditor(null));
+
+    $("videoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const title = $("videoTitleInput").value.trim();
+      const url = safeUrl($("videoUrlInput").value);
+      if (!title || !url) {
+        toast("সঠিক শিরোনাম ও https:// লিংক দিন।");
+        return;
+      }
+      const id = $("editVideoId").value || makeId("vid");
+      try {
+        await setDoc(doc(db, COLLECTIONS.videos, id), {
+          title,
+          url,
+          youtubeId: extractYouTubeId(url),
+          description: $("videoDescInput").value.trim(),
+          updatedAtMs: Date.now()
+        }, { merge: true });
+        closeModal("videoEditorModal");
+        toast("ভিডিও ক্লাউডে সেভ হয়েছে ✓");
+      } catch (err) {
+        toast("ভিডিও সেভ ব্যর্থ হয়েছে।");
+      }
+    });
+
+    function openVideoPlayer(v) {
+      $("videoPlayerTitle").textContent = v.title || "ভিডিও";
+      $("videoPlayerDesc").textContent = v.description || "";
+      const safe = safeUrl(v.url);
+      $("videoExternalLink").href = safe || "#";
+      const ytId = v.youtubeId || extractYouTubeId(safe);
+      if (ytId) {
+        $("videoPlayerContainer").innerHTML = `<iframe class="video-player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        $("videoPlayerContainer").innerHTML = `<div class="empty-state"><p>এই ভিডিওটি মূল লিংকে গিয়ে দেখুন।</p></div>`;
+      }
+      openModal("videoPlayerModal");
+    }
+
+    // =========================================================================
+    // Rendering: Trash Box (Admin-only, 100% Firestore Cloud Synced!)
+    // =========================================================================
+    function getFilteredTrash() {
+      if (state.trashFilter === "all") return state.trash;
+      return state.trash.filter((t) => t.itemType === state.trashFilter);
+    }
+
+    function syncTrashActionButtons() {
+      const n = state.activeView === "trash" ? state.selectedIds.size : 0;
+      $("trashRestoreSelBtn").classList.toggle("hidden", n === 0);
+      $("trashPermDelSelBtn").classList.toggle("hidden", n === 0);
+      const visible = getFilteredTrash();
+      const allSel = visible.length > 0 && visible.every((t) => state.selectedIds.has(t.trashId));
+      $("trashSelectAllBtn").textContent = allSel ? "নির্বাচন বাতিল" : "সব নির্বাচন";
+    }
+
+    function renderTrash() {
+      const box = $("trashList");
+      const items = getFilteredTrash();
+      if (!state.isAdmin) {
+        box.innerHTML = `<div class="empty-state"><h3>অ্যাডমিন অনুমতি প্রয়োজন</h3></div>`;
+        return;
+      }
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state">
+          <h3>ট্র্যাশ বক্স খালি</h3>
+          <p>মুছে ফেলা গজল, প্লেলিস্ট ও ভিডিও Firebase <code>trash</code> কালেকশনে এখানে সংরক্ষিত থাকে।</p>
+        </div>`;
+        syncTrashActionButtons();
+        return;
+      }
+
+      const typeLabel = { gojol: "গজল", playlist: "প্লেলিস্ট", video: "ভিডিও" };
+      box.classList.add("selecting");
+      box.innerHTML = "";
+      items.forEach((t) => {
+        const isSel = state.selectedIds.has(t.trashId);
+        const labelTitle = t.data?.title || t.data?.name || t.originalId;
+        const when = t.deletedAtMs ? new Date(t.deletedAtMs).toLocaleDateString("bn-BD") : "";
+        const card = document.createElement("div");
+        card.className = "trash-card" + (isSel ? " selected" : "");
+        card.innerHTML = `
+          <div class="select-check" style="display:inline-flex;">${isSel ? "✓" : ""}</div>
+          <div class="song-meta">
+            <div class="song-title">${escapeHtml(labelTitle)}</div>
+            <div class="song-sub">
+              <span class="trash-type-badge">${typeLabel[t.itemType] || t.itemType}</span>
+              <span>${escapeHtml(when)}</span>
+            </div>
+          </div>
+          <div class="trash-actions">
+            <button class="btn btn-soft btn-sm" data-restore="${escapeHtml(t.trashId)}">পুনরুদ্ধার</button>
+            <button class="icon-danger-pill" data-permdel="${escapeHtml(t.trashId)}" title="স্থায়ীভাবে মুছুন">✕</button>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          if (state.selectedIds.has(t.trashId)) state.selectedIds.delete(t.trashId);
+          else state.selectedIds.add(t.trashId);
+          renderTrash();
+          syncTrashActionButtons();
+        });
+        card.querySelector("[data-restore]").addEventListener("click", () => {
+          restoreTrashItems([t.trashId]);
+        });
+        card.querySelector("[data-permdel]").addEventListener("click", () => {
+          openConfirm(
+            "স্থায়ীভাবে মুছে ফেলবেন?",
+            `"${labelTitle}" Firebase ক্লাউড থেকে চিরতরে মুছে যাবে। এটি আর পুনরুদ্ধার করা যাবে না!`,
+            "স্থায়ীভাবে মুছুন",
+            () => permanentDeleteTrashItems([t.trashId])
+          );
+        });
+        box.appendChild(card);
+      });
+      syncTrashActionButtons();
+    }
+
+    $("trashSelectAllBtn").addEventListener("click", () => {
+      const visible = getFilteredTrash();
+      const allSel = visible.length > 0 && visible.every((t) => state.selectedIds.has(t.trashId));
+      if (allSel) state.selectedIds.clear();
+      else visible.forEach((t) => state.selectedIds.add(t.trashId));
+      renderTrash();
+      syncTrashActionButtons();
+    });
+
+    $("trashRestoreSelBtn").addEventListener("click", () => {
+      const ids = Array.from(state.selectedIds);
+      if (!ids.length) return;
+      restoreTrashItems(ids);
+    });
+
+    $("trashPermDelSelBtn").addEventListener("click", () => {
+      const ids = Array.from(state.selectedIds);
+      if (!ids.length) return;
+      openConfirm(
+        "স্থায়ীভাবে মুছে ফেলবেন?",
+        `নির্বাচিত ${ids.length} টি আইটেম সব ডিভাইস ও Firebase ক্লাউড থেকে চিরতরে মুছে যাবে। আর ফিরে পাওয়া যাবে না!`,
+        "হ্যাঁ, স্থায়ীভাবে মুছুন",
+        () => permanentDeleteTrashItems(ids)
+      );
+    });
+  </script>
+</body>
+</html>
